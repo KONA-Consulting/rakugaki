@@ -50,7 +50,7 @@ test("flushes on page exit and keeps the last personal view after following", ()
 
 test("uses the fitted view when stored data is invalid or storage is blocked", () => {
   localStorage.setItem(
-    "excaliself:viewport:drawing",
+    "rakugaki:viewport:drawing",
     '{"scrollX":0,"scrollY":0,"zoom":0}',
   )
   const { result } = renderHook(() =>
@@ -70,7 +70,7 @@ test("fits the content only when no view is saved", () => {
       .initialState
   expect(open()?.viewport?.fit).toBe("scale-down")
   localStorage.setItem(
-    "excaliself:viewport:drawing",
+    "rakugaki:viewport:drawing",
     '{"scrollX":5,"scrollY":5,"zoom":2}',
   )
   expect(open()).toBeUndefined()

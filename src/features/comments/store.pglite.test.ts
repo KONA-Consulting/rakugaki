@@ -6,11 +6,14 @@ import { createPreviewDb } from "@/db/preview"
 import { drawings, users } from "@/db/schema"
 import { hardDeleteUser } from "@/features/admin/delete-user"
 import { MAX_COMMENT_LENGTH } from "./limits"
+import { commentMentions, notifications } from "@/db/schema"
+import { encodeMention } from "./mentions"
 import {
   addReply,
   createThread,
   deleteComment,
   editComment,
+  listMentionCandidates,
   listThreads,
   markRead,
   setResolved,
@@ -31,8 +34,8 @@ beforeAll(async () => {
   ])
 }, 30_000)
 
-const start = (userId: string, drawingId: string, body = "Look here") =>
-  createThread(db, userId, { drawingId, anchor: point, body })
+const start = async (userId: string, drawingId: string, body = "Look here") =>
+  (await createThread(db, userId, { drawingId, anchor: point, body })).id
 
 // Read state compares millisecond timestamps.
 const nextMillisecond = () => new Promise((resolve) => setTimeout(resolve, 2))
@@ -158,4 +161,61 @@ test("a deleted member's Team comments stay, with no author", async () => {
   expect(
     (await threadOf(ada.id, "team", thread))?.comments[0].author,
   ).toBeNull()
+})
+
+test("Team @mentions create one notification; self and private are ignored or refused", async () => {
+  const candidates = await listMentionCandidates(db, ada.id, "team")
+  expect(candidates.map((c) => c.id)).toContain(bo.id)
+  expect(candidates.map((c) => c.id)).not.toContain(ada.id)
+  expect(await listMentionCandidates(db, ada.id, "adas")).toEqual([])
+
+  const body = `Hey ${encodeMention("Bo", bo.id)} look`
+  const { id: thread, notificationIds } = await createThread(db, ada.id, {
+    drawingId: "team",
+    anchor: point,
+    body,
+  })
+  expect(notificationIds).toHaveLength(1)
+  const listed = await threadOf(ada.id, "team", thread)
+  const commentId = listed!.comments[0].id
+  expect(
+    await db
+      .select()
+      .from(commentMentions)
+      .where(eq(commentMentions.commentId, commentId)),
+  ).toEqual([{ commentId, mentionedUserId: bo.id }])
+  const notes = await db
+    .select()
+    .from(notifications)
+    .where(eq(notifications.commentId, commentId))
+  expect(notes).toHaveLength(1)
+  expect(notes[0]).toMatchObject({
+    userId: bo.id,
+    kind: "mention",
+    actorId: ada.id,
+    threadId: thread,
+    emailStatus: "pending",
+  })
+
+  await expect(
+    createThread(db, ada.id, {
+      drawingId: "team",
+      anchor: point,
+      body: encodeMention("Ghost", "nobody"),
+    }),
+  ).rejects.toThrow("can't see this drawing")
+
+  // Self-mention tokens are dropped, not refused.
+  const { id: selfThread } = await createThread(db, ada.id, {
+    drawingId: "team",
+    anchor: point,
+    body: encodeMention("Ada", ada.id),
+  })
+  const selfComment = (await threadOf(ada.id, "team", selfThread))!.comments[0]
+  expect(
+    await db
+      .select()
+      .from(commentMentions)
+      .where(eq(commentMentions.commentId, selfComment.id)),
+  ).toEqual([])
 })

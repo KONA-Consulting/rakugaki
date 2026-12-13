@@ -276,9 +276,27 @@ export function ShareDialog({
         <div className="min-w-0 px-5 pt-5 pb-1">
           <DialogTitle>{m.share_title()}</DialogTitle>
           <DialogDescription className="mt-1">{description}</DialogDescription>
+          <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
+            {shared ? m.share_quick_hint() : m.share_create_hint()}
+          </p>
         </div>
         <div className="min-w-0 space-y-4 px-5 py-4">
           {shared && url && <LinkRow key={share.token} url={url} />}
+          {share && (
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-[12px] text-muted-foreground">
+              <span className="font-medium text-foreground">
+                {isTeam
+                  ? m.share_audience_anyone_label()
+                  : AUDIENCE_COPY[share.audience].label()}
+              </span>
+              <span aria-hidden>·</span>
+              <span>
+                {share.permission === "view"
+                  ? m.share_permission_view()
+                  : m.share_permission_edit()}
+              </span>
+            </div>
+          )}
           {!isTeam && (
             <AudienceCards
               value={shared ? share.audience : draftAudience}

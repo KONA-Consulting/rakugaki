@@ -37,7 +37,7 @@ const errorMessage = (error: unknown) =>
 // per request so progress shows and one bad scene can't sink the rest. Admins
 // bring the shared collections to Team; every member brings their private
 // scenes. The key lives only in this component's state.
-export function ImportSection() {
+export function ImportSection({ hideHeader = false }: { hideHeader?: boolean }) {
   const queryClient = useQueryClient()
   const { data: user } = useQuery(currentUserQueryOptions())
   const [apiKey, setApiKey] = useState("")
@@ -146,20 +146,29 @@ export function ImportSection() {
 
   return (
     <section className="animate-in fade-in-0 duration-200 motion-reduce:animate-none">
-      <div className="mb-4">
-        <h2 className="text-sm font-medium text-foreground">
-          {m.settings_import_title()}{" "}
-          {/* Built from the docs and Excalidraw's CLI, not yet run on a real account. */}
-          <span className="font-normal text-muted-foreground">
-            {m.settings_import_beta()}
-          </span>
-        </h2>
-        <p className="text-xs text-muted-foreground">
+      {!hideHeader && (
+        <div className="mb-4">
+          <h2 className="text-sm font-medium text-foreground">
+            {m.settings_import_title()}{" "}
+            {/* Built from the docs and Excalidraw's CLI, not yet run on a real account. */}
+            <span className="font-normal text-muted-foreground">
+              {m.settings_import_beta()}
+            </span>
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            {isAdmin
+              ? m.settings_import_description_admin()
+              : m.settings_import_description_member()}
+          </p>
+        </div>
+      )}
+      {hideHeader && (
+        <p className="mb-4 text-xs text-muted-foreground">
           {isAdmin
             ? m.settings_import_description_admin()
             : m.settings_import_description_member()}
         </p>
-      </div>
+      )}
 
       {!scan && (
         <form

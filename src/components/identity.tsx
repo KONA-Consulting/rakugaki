@@ -1,5 +1,5 @@
 /**
- * Excaliself identity assets: the three-stroke spark mark and the full
+ * Rakugaki identity assets: the three-stroke spark mark and the full
  * wordmark lockup. Both render via currentColor so callers pick the color
  * (in-app always the iris token — never a hardcoded hex).
  */

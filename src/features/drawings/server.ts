@@ -13,6 +13,11 @@ import { restoreDrawingUnit } from "@/features/trash/restore"
 import { trashDrawingUnit } from "@/features/trash/trash"
 import { authMiddleware } from "@/middleware/auth"
 import { listsChangedMiddleware } from "@/middleware/lists-changed"
+import {
+  defaultNameForTemplate,
+  elementsForTemplate,
+  isTemplateId,
+} from "@/features/templates/catalog"
 import { insertDrawing } from "./create"
 import { copyDrawing } from "./duplicate"
 import { bytesToDataUrl } from "./file-bytes"
@@ -84,14 +89,27 @@ export const createDrawing = createServerFn({ method: "POST" })
       folderId: z.string().nullable().optional(),
       // Ignored inside a folder: the drawing takes the folder's space.
       space: z.enum(spaces).default("private"),
+      templateId: z
+        .string()
+        .optional()
+        .refine((v) => v === undefined || isTemplateId(v), {
+          message: "Unknown template",
+        }),
     }),
   )
   .handler(async ({ data, context }) => {
+    const templateId =
+      data.templateId && isTemplateId(data.templateId)
+        ? data.templateId
+        : "blank"
     const { id } = await insertDrawing(db, context.session.user.id, {
-      name: data.name ?? "Untitled",
+      name:
+        data.name ??
+        defaultNameForTemplate(templateId) ??
+        "Untitled",
       folderId: data.folderId ?? null,
       space: data.space,
-      elements: [],
+      elements: elementsForTemplate(templateId),
     })
     return id
   })

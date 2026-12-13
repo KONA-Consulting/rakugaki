@@ -4,6 +4,10 @@ import { ArrowLeft, CloudOff, Plus } from "lucide-react"
 import { type RefObject, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { ensureExtraFonts } from "@/features/fonts/extra-fonts"
+import { ensureVietnameseHandwritingFonts } from "@/features/fonts/vietnamese-handwriting"
+
+ensureExtraFonts()
 import { Input } from "@/components/ui/input"
 import {
   markImageStatus,
@@ -81,6 +85,15 @@ function Canvas({
     buildInitialSceneData(drawing),
   )
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null)
+  useEffect(() => {
+    let cancelled = false
+    void ensureVietnameseHandwritingFonts().then(() => {
+      if (!cancelled) api?.refresh()
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [api])
   const [stored] = useState(
     () => new Set(drawing.files.map((file) => file.fileId)),
   )

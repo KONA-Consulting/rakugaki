@@ -281,7 +281,7 @@ test.each(["LR", "TB"] as const)(
         mcp_client["MCP client, e.g. Claude"]
       end
       subgraph docker["Docker host"]
-        subgraph node["excaliself container"]
+        subgraph node["rakugaki container"]
           ssr["TanStack Start: SSR + server functions"]
           api["HTTP routes"]
           ws["WebSocket route: Room registry"]

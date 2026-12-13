@@ -20,6 +20,7 @@ import {
   type NewAnchor,
   pinPosition,
 } from "@/features/comments/anchor"
+import { CommentText } from "./CommentThreadCard"
 import { useMarkRead, useStartThread } from "@/features/comments/mutations"
 import {
   type CommentThread,
@@ -360,6 +361,7 @@ export function CommentsLayer({
           style={cardStyle(draftPin)}
         >
           <CommentComposer
+            drawingId={drawingId}
             placeholder={m.comments_add_placeholder()}
             submitLabel={m.comments_submit()}
             autoFocus
@@ -487,7 +489,7 @@ function CommentsPanel({
   return (
     <aside
       aria-label={m.comments_title()}
-      className="absolute top-16 right-3 bottom-16 z-10 flex w-80 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-lg bg-popover shadow-lg ring-1 ring-border"
+      className="absolute inset-x-0 top-14 bottom-0 z-10 flex w-full flex-col overflow-hidden bg-popover shadow-lg ring-1 ring-border sm:inset-x-auto sm:top-16 sm:right-3 sm:bottom-16 sm:w-80 sm:max-w-[calc(100%-1.5rem)] sm:rounded-lg"
     >
       <div className="flex items-center gap-1 border-b border-border px-3 py-2">
         <h2 className="flex-1 text-sm font-medium">{m.comments_title()}</h2>
@@ -555,8 +557,8 @@ function CommentsPanel({
                         />
                       )}
                     </span>
-                    <span className="line-clamp-2 text-sm break-words">
-                      {first?.body}
+                    <span className="line-clamp-2 break-words [&_p]:text-sm">
+                      {first ? <CommentText body={first.body} /> : null}
                     </span>
                     {(replies > 0 ||
                       thread.resolvedAt ||

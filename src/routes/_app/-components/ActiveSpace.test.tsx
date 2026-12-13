@@ -19,7 +19,7 @@ vi.mock("@/features/account/server", () => ({ getCurrentUser: vi.fn() }))
 vi.mock("@/features/drawings/server", () => ({ getDrawings: vi.fn() }))
 vi.mock("@/features/folders/server", () => ({ getFolders: vi.fn() }))
 
-beforeEach(() => window.localStorage.setItem("excaliself:last-space", "team"))
+beforeEach(() => window.localStorage.setItem("rakugaki:last-space", "team"))
 afterEach(() => {
   cleanup()
   window.localStorage.clear()

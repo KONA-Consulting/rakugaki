@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { File, Folder, PanelLeft, Plus, Search, Trash2 } from "lucide-react"
 import { useEffect, useMemo } from "react"
-import { Mark } from "@/components/identity"
+import { ImportExcalidrawButton } from "@/components/import-excalidraw-button"
+import { KonaMark } from "@/components/kona-logo"
 import { KEYCAP_CLASS } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -28,8 +29,8 @@ import { m } from "@/paraglide/messages"
 import { useActiveSpace } from "../ActiveSpace"
 import { useCommandPalette } from "../CommandPalette"
 import { useCreateDialog } from "../CreateDialog"
-import { GitHubStarPrompt } from "./GitHubStarPrompt"
 import { SidebarNav, SidebarNavItem } from "./SidebarNav"
+import { NotificationsBell } from "./NotificationsBell"
 import { type SidebarUser, SidebarUserMenu } from "./SidebarUserMenu"
 import { SpaceSegments } from "./SpaceSegments"
 import { StarredSection } from "./StarredSection"
@@ -96,16 +97,24 @@ export function DrawSidebar({ user }: { user: SidebarUser }) {
               to="/draw"
               className="-mx-1 -my-0.5 flex items-center gap-2.5 rounded-md px-1 py-0.5 focus-visible:bg-sidebar-accent focus-visible:outline-none"
             >
-              <Mark className="h-5 w-auto shrink-0 text-iris" />
-              <span className="text-sm font-semibold tracking-[-0.01em] text-foreground">
-                Excaliself
+              <KonaMark className="h-6 w-6 shrink-0 rounded-[5px]" />
+              <span className="flex items-baseline gap-1.5">
+                <span className="text-sm font-semibold tracking-[-0.01em] text-foreground">
+                  Rakugaki
+                </span>
+                <span
+                  lang="ja"
+                  className="text-[11px] font-medium tracking-wide text-muted-foreground"
+                >
+                  らくがき
+                </span>
               </span>
             </Link>
             <SidebarToggle />
           </div>
         </SidebarHeader>
 
-        <div className="px-2 pt-1 pb-1.5">
+        <div className="flex flex-col gap-1 px-2 pt-1 pb-1.5">
           <button
             type="button"
             data-tour="new-drawing"
@@ -119,6 +128,10 @@ export function DrawSidebar({ user }: { user: SidebarUser }) {
             {m.sidebar_new_drawing()}
             <Kbd>N</Kbd>
           </button>
+          <ImportExcalidrawButton
+            space={activeSpace ?? "private"}
+            variant="sidebar"
+          />
         </div>
 
         {/* Styled like a search field but it's a palette trigger — no inline
@@ -135,7 +148,7 @@ export function DrawSidebar({ user }: { user: SidebarUser }) {
               strokeWidth={2.5}
             />
             <span className="flex-1 truncate text-left">
-              {m.sidebar_search()}
+              {m.search_boards_hint()}
             </span>
             <Kbd>{isApplePlatform ? "⌘K" : "Ctrl K"}</Kbd>
           </button>
@@ -159,13 +172,6 @@ export function DrawSidebar({ user }: { user: SidebarUser }) {
         )}
 
         <SidebarFooter className="gap-0 p-2">
-          {user.isAdmin && (
-            <GitHubStarPrompt
-              userId={user.id}
-              createdAt={user.createdAt}
-              drawingCount={drawings.length}
-            />
-          )}
           {/* Pinned below the scroll region — Trash stays reachable no
               matter how tall the tree grows (spec §2.3). */}
           <SidebarMenu className="gap-0">
@@ -175,6 +181,7 @@ export function DrawSidebar({ user }: { user: SidebarUser }) {
               icon={Trash2}
             />
           </SidebarMenu>
+          <NotificationsBell />
           <SidebarUserMenu user={user} />
         </SidebarFooter>
       </Sidebar>

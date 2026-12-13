@@ -438,3 +438,79 @@ export const commentReads = pgTable(
     pk: primaryKey({ columns: [table.userId, table.threadId] }),
   }),
 )
+
+/** Who a comment @mentioned. Rows are replaced on edit. */
+export const commentMentions = pgTable(
+  "comment_mentions",
+  {
+    commentId: text("commentId")
+      .notNull()
+      .references(() => comments.id, { onDelete: "cascade" }),
+    mentionedUserId: text("mentionedUserId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.commentId, table.mentionedUserId] }),
+    byUser: index("comment_mentions_user").on(table.mentionedUserId),
+  }),
+)
+
+export const notificationKinds = ["mention"] as const
+export type NotificationKind = (typeof notificationKinds)[number]
+
+export const notificationEmailStatuses = [
+  "pending",
+  "sent",
+  "skipped",
+  "failed",
+] as const
+export type NotificationEmailStatus = (typeof notificationEmailStatuses)[number]
+
+/** In-app (+ optional email) notifications for a member. */
+export const notifications = pgTable(
+  "notifications",
+  {
+    id: text("id").primaryKey(),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind", { enum: notificationKinds }).notNull(),
+    drawingId: text("drawingId")
+      .notNull()
+      .references(() => drawings.id, { onDelete: "cascade" }),
+    threadId: text("threadId")
+      .notNull()
+      .references(() => commentThreads.id, { onDelete: "cascade" }),
+    commentId: text("commentId")
+      .notNull()
+      .references(() => comments.id, { onDelete: "cascade" }),
+    actorId: text("actorId").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    readAt: timestamp("readAt"),
+    emailStatus: text("emailStatus", { enum: notificationEmailStatuses })
+      .notNull()
+      .default("pending"),
+    createdAt: timestamp("createdAt")
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => ({
+    byUser: index("notifications_user_created").on(
+      table.userId,
+      table.createdAt,
+    ),
+    unread: index("notifications_user_unread").on(table.userId, table.readAt),
+  }),
+)
+
+/** Instance-wide key/value settings (admin). */
+export const instanceSettings = pgTable("instance_settings", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updatedAt")
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedBy: text("updatedBy"),
+})

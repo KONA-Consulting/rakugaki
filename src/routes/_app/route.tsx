@@ -15,6 +15,7 @@ import { setupMiddleware } from "@/middleware/setup"
 import { ActiveSpaceProvider } from "./-components/ActiveSpace"
 import { CommandPaletteProvider } from "./-components/CommandPalette"
 import { CreateDialogProvider } from "./-components/CreateDialog"
+import { AnnouncementsHost } from "@/features/announcements/AnnouncementsHost"
 import { FirstVisitTour } from "./-components/FirstVisitTour"
 import { MoveToTeamProvider } from "./-components/MoveToTeamDialog"
 import { SidebarReopenButton } from "./-components/SidebarReopenButton"
@@ -82,6 +83,7 @@ function AppShellLayout() {
                 <SidebarReopenButton />
                 <Outlet />
               </SidebarInset>
+              <AnnouncementsHost userId={session.user.id} />
               <FirstVisitTour userId={session.user.id} />
             </CommandPaletteProvider>
           </MoveToTeamProvider>

@@ -7,15 +7,18 @@ import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm"
 import { alias } from "drizzle-orm/pg-core"
 import type { Db } from "@/db"
 import {
+  commentMentions,
   commentReads,
   comments,
   commentThreads,
   drawings,
+  notifications,
   users,
 } from "@/db/schema"
 import { userDisplayName, userInitials } from "@/features/account/display-name"
 import { accessibleTo } from "@/features/spaces/access"
 import { MAX_COMMENT_LENGTH } from "./limits"
+import { parseMentionIds } from "./mentions"
 
 /** Where a pin sits; see `commentThreads` in the schema. */
 export type Anchor =
@@ -36,6 +39,7 @@ const REFUSALS = {
   resolved: "Reopen this thread to reply.",
   "no-drawing": "Drawing not found",
   "no-comment": "Comment not found",
+  "bad-mention": "One of those people can't see this drawing.",
 }
 
 /**
@@ -123,7 +127,11 @@ const lockThread = (tx: Pick<Db, "select">, threadId: string) =>
 /** A comment `userId` wrote, on an untrashed drawing they can see. */
 async function findOwnComment(db: Db, userId: string, commentId: string) {
   const [comment] = await db
-    .select({ id: comments.id, threadId: comments.threadId })
+    .select({
+      id: comments.id,
+      threadId: comments.threadId,
+      drawingId: commentThreads.drawingId,
+    })
     .from(comments)
     .innerJoin(commentThreads, eq(commentThreads.id, comments.threadId))
     .innerJoin(drawings, eq(drawings.id, commentThreads.drawingId))
@@ -216,17 +224,120 @@ export async function listThreads(db: Db, userId: string, drawingId: string) {
 
 export type CommentThread = Awaited<ReturnType<typeof listThreads>>[number]
 
-/** Starts a thread with its first comment. Returns the thread id. */
+/** Members who can be @mentioned on this drawing (everyone who can see it, except the author). */
+export async function listMentionCandidates(
+  db: Db,
+  userId: string,
+  drawingId: string,
+): Promise<Array<{ id: string; name: string; email: string; image: string | null }>> {
+  await findDrawing(db, userId, drawingId, false)
+  const [drawing] = await db
+    .select({ space: drawings.space, createdBy: drawings.createdBy })
+    .from(drawings)
+    .where(eq(drawings.id, drawingId))
+  if (!drawing) throw new CommentRefused("no-drawing")
+  // Private: only the owner can see it — no useful mention targets.
+  if (drawing.space === "private") return []
+  const rows = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      image: users.image,
+    })
+    .from(users)
+    .where(sql`${users.id} <> ${userId}`)
+  return rows.map((row) => ({
+    id: row.id,
+    name: userDisplayName(row),
+    email: row.email,
+    image: row.image,
+  }))
+}
+
+async function assertMentionable(
+  db: Db,
+  authorId: string,
+  drawingId: string,
+  mentionIds: string[],
+): Promise<string[]> {
+  const unique = [...new Set(mentionIds)].filter((id) => id !== authorId)
+  if (unique.length === 0) return []
+  const candidates = await listMentionCandidates(db, authorId, drawingId)
+  const allowed = new Set(candidates.map((c) => c.id))
+  if (unique.some((id) => !allowed.has(id)))
+    throw new CommentRefused("bad-mention")
+  return unique
+}
+
+/** Writes mention rows and notifications for newly mentioned users. */
+async function recordMentions(
+  tx: Db,
+  input: {
+    authorId: string
+    drawingId: string
+    threadId: string
+    commentId: string
+    body: string
+    /** When editing, only notify ids not previously mentioned on this comment. */
+    previousMentionIds?: string[]
+  },
+): Promise<string[]> {
+  const fromBody = parseMentionIds(input.body)
+  const mentionIds = await assertMentionable(
+    tx,
+    input.authorId,
+    input.drawingId,
+    fromBody,
+  )
+  await tx
+    .delete(commentMentions)
+    .where(eq(commentMentions.commentId, input.commentId))
+  if (mentionIds.length > 0) {
+    await tx.insert(commentMentions).values(
+      mentionIds.map((mentionedUserId) => ({
+        commentId: input.commentId,
+        mentionedUserId,
+      })),
+    )
+  }
+  const prior = new Set(input.previousMentionIds ?? [])
+  const notifyIds = mentionIds.filter((id) => !prior.has(id))
+  const notificationIds: string[] = []
+  const now = new Date()
+  for (const userId of notifyIds) {
+    const id = randomUUID()
+    notificationIds.push(id)
+    await tx.insert(notifications).values({
+      id,
+      userId,
+      kind: "mention",
+      drawingId: input.drawingId,
+      threadId: input.threadId,
+      commentId: input.commentId,
+      actorId: input.authorId,
+      emailStatus: "pending",
+      createdAt: now,
+    })
+  }
+  return notificationIds
+}
+
+/** Starts a thread with its first comment. */
 export async function createThread(
   db: Db,
   userId: string,
   input: { drawingId: string; anchor: Anchor; body: string; via?: string },
-): Promise<string> {
+): Promise<{ id: string; notificationIds: string[] }> {
   const body = commentBody(input.body)
   await findDrawing(db, userId, input.drawingId, true)
+  // Validate mentions before opening the transaction.
+  await assertMentionable(db, userId, input.drawingId, parseMentionIds(body))
   const { anchor } = input
   const id = randomUUID()
+  const commentId = randomUUID()
   const now = new Date()
+  let notificationIds: string[] = []
   await db.transaction(async (tx) => {
     await tx.insert(commentThreads).values({
       id,
@@ -243,15 +354,22 @@ export async function createThread(
       lastActivityAt: now,
     })
     await tx.insert(comments).values({
-      id: randomUUID(),
+      id: commentId,
       threadId: id,
       authorId: userId,
       via: input.via ?? null,
       body,
       createdAt: now,
     })
+    notificationIds = await recordMentions(tx, {
+      authorId: userId,
+      drawingId: input.drawingId,
+      threadId: id,
+      commentId,
+      body,
+    })
   })
-  return id
+  return { id, notificationIds }
 }
 
 /** Adds a comment to an open thread. */
@@ -259,16 +377,24 @@ export async function addReply(
   db: Db,
   userId: string,
   input: { threadId: string; body: string; via?: string },
-): Promise<void> {
+): Promise<{ notificationIds: string[] }> {
   const body = commentBody(input.body)
   const thread = await findWritableThread(db, userId, input.threadId)
+  await assertMentionable(
+    db,
+    userId,
+    thread.drawingId,
+    parseMentionIds(body),
+  )
   const now = new Date()
+  const commentId = randomUUID()
+  let notificationIds: string[] = []
   await db.transaction(async (tx) => {
     const [locked] = await lockThread(tx, thread.id)
     if (!locked) throw new CommentRefused("no-comment")
     if (locked.resolvedAt) throw new CommentRefused("resolved")
     await tx.insert(comments).values({
-      id: randomUUID(),
+      id: commentId,
       threadId: thread.id,
       authorId: userId,
       via: input.via ?? null,
@@ -279,7 +405,15 @@ export async function addReply(
       .update(commentThreads)
       .set({ lastActivityAt: now })
       .where(eq(commentThreads.id, thread.id))
+    notificationIds = await recordMentions(tx, {
+      authorId: userId,
+      drawingId: thread.drawingId,
+      threadId: thread.id,
+      commentId,
+      body,
+    })
   })
+  return { notificationIds }
 }
 
 /** Resolves or reopens a thread. Any member who can see the drawing can. */
@@ -312,13 +446,35 @@ export async function editComment(
   userId: string,
   commentId: string,
   body: string,
-): Promise<void> {
+): Promise<{ notificationIds: string[] }> {
   const text = commentBody(body)
-  await findOwnComment(db, userId, commentId)
-  await db
-    .update(comments)
-    .set({ body: text, editedAt: new Date() })
-    .where(eq(comments.id, commentId))
+  const own = await findOwnComment(db, userId, commentId)
+  const previous = await db
+    .select({ mentionedUserId: commentMentions.mentionedUserId })
+    .from(commentMentions)
+    .where(eq(commentMentions.commentId, commentId))
+  await assertMentionable(
+    db,
+    userId,
+    own.drawingId,
+    parseMentionIds(text),
+  )
+  let notificationIds: string[] = []
+  await db.transaction(async (tx) => {
+    await tx
+      .update(comments)
+      .set({ body: text, editedAt: new Date() })
+      .where(eq(comments.id, commentId))
+    notificationIds = await recordMentions(tx, {
+      authorId: userId,
+      drawingId: own.drawingId,
+      threadId: own.threadId,
+      commentId,
+      body: text,
+      previousMentionIds: previous.map((row) => row.mentionedUserId),
+    })
+  })
+  return { notificationIds }
 }
 
 /** Deletes the caller's own comment, and its thread when it was the last. */

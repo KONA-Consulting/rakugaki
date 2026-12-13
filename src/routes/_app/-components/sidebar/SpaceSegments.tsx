@@ -8,6 +8,7 @@ import type { Space } from "@/db/schema"
 import { liveDrawingsQueryOptions } from "@/features/collab/queries"
 import { isFileDrag } from "@/features/drawings/file-drop"
 import { cn } from "@/lib/utils"
+import { m } from "@/paraglide/messages"
 import { useActiveSpace } from "../ActiveSpace"
 import { useSpringLoad } from "./space-gestures"
 import type { DropTarget } from "./tree"
@@ -39,6 +40,9 @@ export function SpaceSegments({ activeSpace }: { activeSpace: Space }) {
           liveCount={teamLive}
         />
       </div>
+      <p className="px-0.5 pt-1.5 text-[11px] leading-snug text-muted-foreground/70">
+        {m.sidebar_space_tip()}
+      </p>
     </div>
   )
 }

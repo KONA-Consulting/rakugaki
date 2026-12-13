@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1280" viewBox="0 0 1280 1280" role="img" aria-labelledby="title desc">
+  <title id="title">KONA Consulting</title>
+  <desc id="desc">Geometric white kona lettering and vertical CONSULTING on a crimson square.</desc>
+  <rect width="1280" height="1280" fill="#8b0000"/>
+  <!-- Authored geometry: straight edges and cubic curves, independent of pixels and fonts. -->
+  <g fill="#fff">
+    <!-- k -->
+    <path d="M181 469H211V653L319 559H363L235 670L370 792H328L211 687V792H181Z"/>
+    <!-- o: concentric ellipses -->
+    <path fill-rule="evenodd" d="M476 552A122 123 0 1 1 476 798A122 123 0 1 1 476 552ZM476 582A92 93 0 1 0 476 768A92 93 0 1 0 476 582Z"/>
+    <!-- n -->
+    <path d="M619 559H649V600C670 570 698 552 732 552C792 552 822 596 822 658V792H792V661C792 610 772 582 731 582C684 582 649 618 649 667V792H619Z"/>
+    <!-- a: circular bowl and straight terminal -->
+    <path fill-rule="evenodd" d="M961 552C999 552 1032 571 1052 601V559H1082V792H1052V750C1032 780 999 798 961 798C893 798 838 743 838 675C838 607 893 552 961 552ZM961 582C910 582 868 624 868 675C868 727 910 768 961 768C1012 768 1054 727 1054 675C1054 624 1012 582 961 582Z"/>
+  </g>
+  <!-- Each CONSULTING glyph is drawn explicitly, then the line is rotated. -->
+  <g transform="translate(1140 553) rotate(90)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- C -->
+    <path d="M22 4C19 1 16 0 12 0C5 0 0 6 0 15S5 30 12 30C16 30 19 29 22 26"/>
+    <!-- O -->
+    <ellipse cx="39" cy="15" rx="12" ry="15"/>
+    <!-- N -->
+    <path d="M57 30V0L79 30V0"/>
+    <!-- S -->
+    <path d="M106 4C103 1 100 0 96 0C90 0 85 3 85 8C85 19 106 11 106 22C106 27 101 30 95 30C91 30 87 29 84 26"/>
+    <!-- U -->
+    <path d="M112 0V19C112 26 116 30 123 30S134 26 134 19V0"/>
+    <!-- L -->
+    <path d="M141 0V30H159"/>
+    <!-- T -->
+    <path d="M163 0H187M175 0V30"/>
+    <!-- I -->
+    <path d="M194 0V30"/>
+    <!-- N -->
+    <path d="M202 30V0L224 30V0"/>
+    <!-- G -->
+    <path d="M254 4C251 1 247 0 243 0C235 0 230 6 230 15S235 30 243 30C247 30 251 28 254 25V16H243"/>
+  </g>
+</svg>

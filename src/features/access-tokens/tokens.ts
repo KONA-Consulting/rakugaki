@@ -7,7 +7,7 @@ import { and, desc, eq } from "drizzle-orm"
 import type { Db } from "@/db"
 import { accessTokens, users } from "@/db/schema"
 
-// Marks the string as an Excaliself token, for people and secret scanners.
+// Marks the string as an Rakugaki token, for people and secret scanners.
 const PREFIX = "exs_"
 // lastUsedAt is written at most this often, not on every request.
 const LAST_USED_GRANULARITY_MS = 60_000

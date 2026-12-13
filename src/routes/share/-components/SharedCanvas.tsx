@@ -9,8 +9,13 @@ import type {
 } from "@excalidraw/excalidraw/types"
 import { useNavigate } from "@tanstack/react-router"
 import { LogInIcon } from "lucide-react"
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { FooterRightPortal } from "@/components/excalidraw-portal"
+import { ensureExtraFonts } from "@/features/fonts/extra-fonts"
+import { withFontTopPicks } from "@/features/fonts/font-picks"
+import { ensureVietnameseHandwritingFonts } from "@/features/fonts/vietnamese-handwriting"
+
+ensureExtraFonts()
 import { useFollowStatusFrame } from "@/components/follow-status-frame"
 import { MenuParticipants } from "@/components/menu-participants"
 import { MenuReconnecting } from "@/components/menu-reconnecting"
@@ -80,6 +85,16 @@ export function SharedCanvas({
   const [excalidrawAPI, setExcalidrawAPI] =
     useState<ExcalidrawImperativeAPI | null>(null)
 
+  useEffect(() => {
+    let cancelled = false
+    void ensureVietnameseHandwritingFonts().then(() => {
+      if (!cancelled) excalidrawAPI?.refresh()
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [excalidrawAPI])
+
   // Members send it too; the server uses their session name instead.
   const [name, setName] = useState(getOrCreateGuestName)
 
@@ -127,7 +142,7 @@ export function SharedCanvas({
       )}
     >
       <Excalidraw
-        initialData={getInitialData}
+        initialData={() => withFontTopPicks(getInitialData())}
         initialState={initialState}
         onExcalidrawAPI={setExcalidrawAPI}
         theme="light"
@@ -197,10 +212,6 @@ export function SharedCanvas({
           <MainMenu.DefaultItems.SaveAsImage />
           <MainMenu.DefaultItems.SearchMenu />
           <MainMenu.DefaultItems.Help />
-          <MainMenu.Separator />
-          <MainMenu.Group title={m.guest_excalidraw_links()}>
-            <MainMenu.DefaultItems.Socials />
-          </MainMenu.Group>
         </MainMenu>
         <FooterRightPortal>
           <GuestAttribution token={token} showSignIn={isGuest} />

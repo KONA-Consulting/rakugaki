@@ -77,6 +77,16 @@ export const env = createEnv({
     EXCALIDRAW_PLUS_API_URL: z.url().default("https://api.excalidraw.com"),
     // Image uploads per minute, per IP, in each live drawing.
     IMAGE_UPLOADS_PER_MINUTE: z.coerce.number().int().positive().default(30),
+    // Optional Resend for @mention emails (fallback if Odoo mail unset).
+    RESEND_API_KEY: z.string().optional(),
+    EMAIL_FROM: z.string().optional(),
+    // Preferred: send @mention mail via Kona Odoo ERP (mail.mail + SMTP).
+    // Bind by email — Rakugaki user.email is the recipient (same as ERP login).
+    ODOO_URL: z.url().optional(),
+    ODOO_DB: z.string().optional(),
+    ODOO_USERNAME: z.string().optional(),
+    ODOO_API_KEY: z.string().optional(),
+    ODOO_PASSWORD: z.string().optional(),
   },
   clientPrefix: "VITE_",
   client: {

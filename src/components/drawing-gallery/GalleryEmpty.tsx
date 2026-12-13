@@ -1,3 +1,4 @@
+import { ImportExcalidrawButton } from "@/components/import-excalidraw-button"
 import type { Folder } from "@/features/folders/queries"
 import { m } from "@/paraglide/messages"
 
@@ -31,13 +32,22 @@ export function FolderEmpty({
         {m.gallery_folder_empty()}
       </p>
       {folder && (
-        <button
-          type="button"
-          onClick={() => onCreateInFolder(folder)}
-          className="mt-3 text-[13px] font-medium text-iris transition-colors duration-150 hover:text-iris-strong"
-        >
-          {m.gallery_folder_empty_create()}
-        </button>
+        <>
+          <button
+            type="button"
+            onClick={() => onCreateInFolder(folder)}
+            className="mt-3 text-[13px] font-medium text-iris transition-colors duration-150 hover:text-iris-strong"
+          >
+            {m.gallery_folder_empty_create()}
+          </button>
+          <div className="mt-2">
+            <ImportExcalidrawButton
+              space={folder.space}
+              folderId={folder.id}
+              variant="link"
+            />
+          </div>
+        </>
       )}
     </div>
   )
@@ -55,6 +65,9 @@ export function TeamEmpty({ onCreate }: { onCreate: () => void }) {
       >
         {m.gallery_team_empty_create()}
       </button>
+      <div className="mt-2">
+        <ImportExcalidrawButton space="team" variant="link" />
+      </div>
     </div>
   )
 }

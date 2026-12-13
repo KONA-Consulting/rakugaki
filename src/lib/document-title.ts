@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 
-export const PRODUCT_NAME = "Excaliself"
+export const PRODUCT_NAME = "Rakugaki"
+export const PRODUCT_NAME_FULL = "KONA Rakugaki"
 
 // Spec §1: content titles (drawing names) join with an em dash, chrome pages
 // (All drawings, Settings, …) with a middle dot.

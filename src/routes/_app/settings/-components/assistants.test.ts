@@ -10,12 +10,21 @@ test("assistantOf names the client from its redirect host or name", () => {
   ).toBe("chatgpt")
   expect(
     assistantOf({
-      clientName: "Claude Code (excaliself)",
+      clientName: "Claude Code (rakugaki)",
       redirectHost: "localhost:53124",
     }),
   ).toBe("claude-code")
   expect(
     assistantOf({ clientName: "Cursor", redirectHost: "localhost:4000" }),
+  ).toBe("grok")
+  expect(
+    assistantOf({ clientName: "Grok Build", redirectHost: "localhost:4000" }),
+  ).toBe("grok")
+  expect(
+    assistantOf({ clientName: "Muse AI", redirectHost: "localhost:4100" }),
+  ).toBe("muse")
+  expect(
+    assistantOf({ clientName: "VS Code", redirectHost: "localhost:4200" }),
   ).toBe("other")
 })
 

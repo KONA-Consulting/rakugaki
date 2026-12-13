@@ -1,4 +1,4 @@
-import { Excalidraw, MainMenu } from "@excalidraw/excalidraw"
+import { Excalidraw, exportScene, MainMenu } from "@excalidraw/excalidraw"
 import type { OrderedExcalidrawElement } from "@excalidraw/excalidraw/element/types"
 import type {
   AppState,
@@ -7,6 +7,8 @@ import type {
 } from "@excalidraw/excalidraw/types"
 import { onlineManager, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
+  DownloadIcon,
+  FileJsonIcon,
   MessageSquareIcon,
   PanelLeftIcon,
   Share2Icon,
@@ -22,6 +24,15 @@ import {
 } from "react"
 import { toast } from "sonner"
 import { FooterRightPortal } from "@/components/excalidraw-portal"
+import {
+  ensureExtraFonts,
+  preloadExtraFonts,
+} from "@/features/fonts/extra-fonts"
+import { withFontTopPicks } from "@/features/fonts/font-picks"
+import { ensureVietnameseHandwritingFonts } from "@/features/fonts/vietnamese-handwriting"
+
+// Register Comfortaa + pack fonts before the first Excalidraw mount (client).
+ensureExtraFonts()
 import { useFollowStatusFrame } from "@/components/follow-status-frame"
 import { MenuParticipants } from "@/components/menu-participants"
 import { MenuReconnecting } from "@/components/menu-reconnecting"
@@ -129,6 +140,22 @@ export function DrawingCanvas({
   const renameMutation = useRenameDrawing()
   const [excalidrawAPI, setExcalidrawAPI] =
     useState<ExcalidrawImperativeAPI | null>(null)
+
+  // Extra pack fonts (absolute URIs) + VN handwriting overlay; refresh once
+  // faces are in so text that painted with a sans fallback remeasures.
+  useEffect(() => {
+    let cancelled = false
+    void Promise.all([
+      preloadExtraFonts(),
+      ensureVietnameseHandwritingFonts(),
+    ]).then(() => {
+      if (!cancelled) excalidrawAPI?.refresh()
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [excalidrawAPI])
+
   // Private drawings too: the library is the team's, not the space's.
   const handleLibraryChange = useTeamLibrary(excalidrawAPI)
 
@@ -151,6 +178,57 @@ export function DrawingCanvas({
     () => excalidrawAPI?.setActiveTool(COMMENT_TOOL),
     [excalidrawAPI],
   )
+
+  const downloadFile = useCallback((blob: Blob, filename: string) => {
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = filename
+    a.click()
+    URL.revokeObjectURL(url)
+  }, [])
+
+  const downloadExcalidraw = useCallback(() => {
+    if (!excalidrawAPI || !drawing) return
+    const payload = {
+      type: "excalidraw",
+      version: 2,
+      source: "https://rakugaki.konaconsulting.co",
+      elements: excalidrawAPI.getSceneElements(),
+      appState: {
+        viewBackgroundColor:
+          excalidrawAPI.getAppState().viewBackgroundColor,
+      },
+      files: excalidrawAPI.getFiles(),
+    }
+    const blob = new Blob([JSON.stringify(payload)], {
+      type: "application/json",
+    })
+    const safe = drawing.name.replace(/[^\w.-]+/g, "_").slice(0, 80) || "board"
+    downloadFile(blob, `${safe}.excalidraw`)
+  }, [excalidrawAPI, drawing, downloadFile])
+
+  const downloadPng = useCallback(async () => {
+    if (!excalidrawAPI || !drawing) return
+    try {
+      const blob = await exportScene({
+        type: "png",
+        data: {
+          elements: excalidrawAPI.getSceneElements(),
+          appState: {
+            viewBackgroundColor:
+              excalidrawAPI.getAppState().viewBackgroundColor,
+          },
+          files: excalidrawAPI.getFiles(),
+        },
+        config: { canvasBackgroundColor: undefined, scale: 2 },
+      })
+      const safe = drawing.name.replace(/[^\w.-]+/g, "_").slice(0, 80) || "board"
+      downloadFile(blob, `${safe}.png`)
+    } catch {
+      toast.error(m.drawings_export_failed({ name: drawing.name }))
+    }
+  }, [excalidrawAPI, drawing, downloadFile])
   const { data: share } = useQuery({
     ...drawingShareQueryOptions(drawingId),
     enabled: !readOnly,
@@ -483,7 +561,7 @@ export function DrawingCanvas({
       )}
     >
       <Excalidraw
-        initialData={getInitialData}
+        initialData={() => withFontTopPicks(getInitialData())}
         initialState={initialState}
         onExcalidrawAPI={setExcalidrawAPI}
         // Controlled: the canvas renders in the app theme, and a theme baked
@@ -595,6 +673,20 @@ export function DrawingCanvas({
             </MainMenu.Item>
           )}
           <MainMenu.Separator />
+          <MainMenu.Item
+            icon={<FileJsonIcon className="h-4 w-4" />}
+            onSelect={downloadExcalidraw}
+          >
+            {m.export_excalidraw()}
+          </MainMenu.Item>
+          <MainMenu.Item
+            icon={<DownloadIcon className="h-4 w-4" />}
+            onSelect={() => {
+              void downloadPng()
+            }}
+          >
+            {m.export_png()}
+          </MainMenu.Item>
           <MainMenu.DefaultItems.LoadScene />
           <MainMenu.DefaultItems.SaveToActiveFile />
           <MainMenu.DefaultItems.Export />
@@ -602,10 +694,6 @@ export function DrawingCanvas({
           <MainMenu.DefaultItems.SearchMenu />
           <MainMenu.DefaultItems.Help />
           <MainMenu.DefaultItems.ClearCanvas />
-          <MainMenu.Separator />
-          <MainMenu.Group title={m.drawing_menu_excalidraw_links()}>
-            <MainMenu.DefaultItems.Socials />
-          </MainMenu.Group>
           <MainMenu.Separator />
           <MainMenu.DefaultItems.ChangeCanvasBackground />
         </MainMenu>

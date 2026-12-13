@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { SidebarProvider } from "@/components/ui/sidebar"
+import { markOnboardingDone } from "@/features/announcements/storage"
 import { FirstVisitTour } from "./FirstVisitTour"
 
 let onHome = true
@@ -14,6 +15,8 @@ vi.mock("./ActiveSpace", () => ({
 beforeEach(() => {
   localStorage.clear()
   onHome = true
+  // Welcome must finish before the spotlight tour runs.
+  markOnboardingDone("ada", "2020-01-01")
   // jsdom has no matchMedia; at its 1024 px width the sidebar is desktop.
   vi.stubGlobal(
     "matchMedia",
@@ -68,7 +71,7 @@ test("a reload resumes the tour at the saved step", async () => {
 })
 
 test("Make a drawing uses the real button, and the tour ends at Share", async () => {
-  localStorage.setItem("excaliself:tour:ada", "new-drawing")
+  localStorage.setItem("rakugaki:tour:ada", "new-drawing")
   const onNewDrawing = vi.fn()
   const view = render(tree({ onNewDrawing }))
 
@@ -79,7 +82,7 @@ test("Make a drawing uses the real button, and the tour ends at Share", async ()
   onHome = false
   view.rerender(tree({ drawing: true }))
   fireEvent.click(await screen.findByRole("button", { name: "Done" }))
-  expect(localStorage.getItem("excaliself:tour:ada")).toBe("done")
+  expect(localStorage.getItem("rakugaki:tour:ada")).toBe("done")
 })
 
 test("a dialog on top pauses the tour", async () => {

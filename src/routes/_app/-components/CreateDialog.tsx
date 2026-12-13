@@ -17,6 +17,11 @@ import type { Space } from "@/db/schema"
 import { useCreateDrawing } from "@/features/drawings/mutations"
 import { useCreateFolder } from "@/features/folders/mutations"
 import { useBrowsedSpace } from "@/features/spaces/browse"
+import {
+  type TemplateId,
+  TEMPLATE_IDS,
+} from "@/features/templates/catalog"
+import { cn } from "@/lib/utils"
 import { m } from "@/paraglide/messages"
 import { useActiveSpace } from "./ActiveSpace"
 
@@ -34,6 +39,16 @@ type CreateDialogProps = {
   target: CreateTarget
 }
 
+const TEMPLATE_LABEL: Record<TemplateId, () => string> = {
+  blank: m.template_blank,
+  workshop: m.template_workshop,
+  architecture: m.template_architecture,
+  meeting: m.template_meeting,
+  pitch: m.template_pitch,
+  retro: m.template_retro,
+  user_journey: m.template_user_journey,
+}
+
 export function CreateDialog({
   open,
   onOpenChange,
@@ -46,6 +61,7 @@ export function CreateDialog({
   const shownSpace = target.space ?? browsedSpace
   const space = shownSpace ?? "private"
   const [name, setName] = useState("")
+  const [templateId, setTemplateId] = useState<TemplateId>("blank")
   // Synchronous guard against a double Enter racing ahead of isPending's
   // re-render (same pattern the inline folder row used).
   const submittedRef = useRef(false)
@@ -56,7 +72,10 @@ export function CreateDialog({
   // The provider keeps this component mounted across opens — reset on every
   // open so a previously created name can't leak into the next session
   useEffect(() => {
-    if (open) setName("")
+    if (open) {
+      setName("")
+      setTemplateId("blank")
+    }
   }, [open])
 
   const submit = async () => {
@@ -66,7 +85,12 @@ export function CreateDialog({
     try {
       if (target.kind === "drawing") {
         const id = await createDrawingMutation.mutateAsync({
-          data: { name: trimmed, folderId: target.folder?.id ?? null, space },
+          data: {
+            name: trimmed,
+            folderId: target.folder?.id ?? null,
+            space,
+            templateId,
+          },
         })
         onOpenChange(false)
         navigate({ to: "/draw/$id", params: { id } })
@@ -94,7 +118,7 @@ export function CreateDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="top-[30%] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-sm"
+        className="top-[30%] translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-md"
       >
         <DialogTitle className="sr-only">
           {target.kind === "drawing"
@@ -123,6 +147,34 @@ export function CreateDialog({
             className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/60 disabled:opacity-50"
           />
         </div>
+        {target.kind === "drawing" && (
+          <div className="space-y-2 border-t border-hairline px-4 py-3">
+            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+              {m.template_picker_label()}
+            </p>
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              {TEMPLATE_IDS.map((id) => {
+                const selected = templateId === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    disabled={isPending}
+                    onClick={() => setTemplateId(id)}
+                    className={cn(
+                      "rounded-md border px-2 py-2 text-left text-[12px] leading-snug transition-colors",
+                      selected
+                        ? "border-iris bg-iris-muted/60 text-foreground"
+                        : "border-border/60 text-muted-foreground hover:border-border hover:text-foreground",
+                    )}
+                  >
+                    {TEMPLATE_LABEL[id]()}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
         <div className="flex items-center justify-between border-t border-hairline bg-muted/40 px-4 py-2">
           {folder ? (
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">

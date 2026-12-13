@@ -3,6 +3,7 @@ import { useMatchRoute } from "@tanstack/react-router"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { useSidebar } from "@/components/ui/sidebar"
+import { isOnboardingComplete } from "@/features/announcements/storage"
 import { useIsApplePlatform } from "@/hooks/use-is-apple-platform"
 import { m } from "@/paraglide/messages"
 import { useActiveSpace } from "./ActiveSpace"
@@ -53,7 +54,7 @@ export const TOUR_STEPS: Step[] = [
 
 type Progress = Step["id"] | "done"
 
-const storageKey = (userId: string) => `excaliself:tour:${userId}`
+const storageKey = (userId: string) => `rakugaki:tour:${userId}`
 
 // localStorage can throw (privacy modes). With no storage the tour would
 // restart on every load, so it does not show.
@@ -79,13 +80,29 @@ function writeProgress(userId: string, progress: Progress) {
  */
 export function FirstVisitTour({ userId }: { userId: string }) {
   const [progress, setProgress] = useState<Progress | null>(null)
+  const [onboardingDone, setOnboardingDone] = useState(false)
   const { isMobile, state } = useSidebar()
   const onHome = Boolean(useMatchRoute()({ to: "/draw" }))
   const { activeSpace } = useActiveSpace()
   const isApple = useIsApplePlatform()
   const primaryRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => setProgress(readProgress(userId)), [userId])
+  useEffect(() => {
+    setProgress(readProgress(userId))
+    setOnboardingDone(isOnboardingComplete(userId))
+  }, [userId])
+
+  // Re-check when Welcome closes (same tab writes localStorage).
+  useEffect(() => {
+    if (onboardingDone) return
+    const id = window.setInterval(() => {
+      if (isOnboardingComplete(userId)) {
+        setOnboardingDone(true)
+        window.clearInterval(id)
+      }
+    }, 400)
+    return () => window.clearInterval(id)
+  }, [userId, onboardingDone])
 
   // With Team hidden there is only one space to explain.
   const steps = activeSpace
@@ -97,6 +114,7 @@ export function FirstVisitTour({ userId }: { userId: string }) {
   )
   const step = progress && progress !== "done" ? steps[index] : null
   const visible =
+    onboardingDone &&
     step !== null &&
     !isMobile &&
     (!step.home || (onHome && state === "expanded"))

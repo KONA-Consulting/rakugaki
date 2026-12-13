@@ -11,6 +11,8 @@ test("matches the first supported tag by primary subtag", () => {
   expect(matchLanguage(["it-IT", "PL"])).toBe("pl-PL")
   expect(matchLanguage(["en-GB"])).toBe("en")
   expect(matchLanguage(["zh"])).toBe("zh-CN")
+  expect(matchLanguage(["vi", "en"])).toBe("vi-VN")
+  expect(matchLanguage(["vi-VN"])).toBe("vi-VN")
 })
 
 test("falls back to English when nothing matches", () => {
@@ -20,6 +22,7 @@ test("falls back to English when nothing matches", () => {
 
 test("reads only a supported code from the cookie", () => {
   expect(readLanguageCookie("a=1; language=de-DE; b=2")).toBe("de-DE")
+  expect(readLanguageCookie("language=vi-VN")).toBe("vi-VN")
   expect(readLanguageCookie("language=it-IT")).toBeUndefined()
   expect(readLanguageCookie("my-language=de-DE")).toBeUndefined()
   expect(readLanguageCookie("")).toBeUndefined()
@@ -35,6 +38,7 @@ test("a request uses the picked language, else the browser's", async () => {
   expect(await request({ "accept-language": "fr-CA,fr;q=0.9" })).toBe("fr-FR")
   expect(await request({ "accept-language": "en;q=0.1, pl" })).toBe("pl-PL")
   expect(await request({ "accept-language": "de;q=0, es" })).toBe("es-ES")
+  expect(await request({ "accept-language": "vi-VN,vi;q=0.9" })).toBe("vi-VN")
   expect(
     await request({ cookie: "language=it-IT", "accept-language": "de" }),
   ).toBe("de-DE")

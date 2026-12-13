@@ -1,7 +1,13 @@
 // Which AI assistant a connected OAuth app is, and whether the cloud ones can
 // reach this instance. Used by the AI assistants settings page.
 
-export type Assistant = "claude" | "chatgpt" | "claude-code" | "other"
+export type Assistant =
+  | "claude"
+  | "chatgpt"
+  | "claude-code"
+  | "grok"
+  | "muse"
+  | "other"
 
 /** Claude.ai redirects to its own host; Claude Code registers as "Claude Code (…)". */
 export function assistantOf(app: {
@@ -16,6 +22,9 @@ export function assistantOf(app: {
   )
     return "chatgpt"
   if (app.clientName.startsWith("Claude Code")) return "claude-code"
+  const name = app.clientName.toLowerCase()
+  if (name.includes("grok") || name.includes("cursor")) return "grok"
+  if (name.includes("muse")) return "muse"
   return "other"
 }
 
@@ -43,6 +52,6 @@ export const claudeCanReach = (origin: string) =>
 
 // Opens Claude's "Add custom connector" dialog with the name and URL filled in.
 export const claudeConnectorLink = (mcpUrl: string) =>
-  `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Excaliself&connectorUrl=${encodeURIComponent(mcpUrl)}`
+  `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Rakugaki&connectorUrl=${encodeURIComponent(mcpUrl)}`
 
 export const CHATGPT_PLUGINS_URL = "https://chatgpt.com/plugins"

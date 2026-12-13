@@ -3,8 +3,13 @@
   "time_just_now": "à l'instant",
   "count_drawings": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} dessin",
         "countPlural=many": "{count} dessins",
@@ -14,8 +19,13 @@
   ],
   "count_folders": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} dossier",
         "countPlural=many": "{count} dossiers",
@@ -97,8 +107,13 @@
   "settings_danger_confirm_empty_team": "Votre compte sera supprimé. Vous n'avez aucun dessin ni dossier privé.",
   "settings_danger_kept_team": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Votre dessin d'équipe reste dans l'équipe ({count}).",
         "countPlural=many": "Vos dessins d'équipe restent dans l'équipe ({count}).",
@@ -128,8 +143,13 @@
   "settings_import_found": "{scenes} {collections}.",
   "settings_import_found_scenes": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} scène trouvée",
         "countPlural=many": "{count} scènes trouvées",
@@ -139,8 +159,13 @@
   ],
   "settings_import_found_collections": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "dans {count} collection",
         "countPlural=many": "dans {count} collections",
@@ -153,8 +178,13 @@
   "settings_import_nothing_new": "Rien de nouveau à importer",
   "settings_import_start": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Importer {count} scène",
         "countPlural=many": "Importer {count} scènes",
@@ -167,8 +197,13 @@
   "settings_import_importing": "Import {current} sur {total}",
   "settings_import_imported": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} scène importée.",
         "countPlural=many": "{count} scènes importées.",
@@ -178,8 +213,13 @@
   ],
   "settings_import_stopped": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Arrêté. {count} scène importée.",
         "countPlural=many": "Arrêté. {count} scènes importées.",
@@ -189,8 +229,13 @@
   ],
   "settings_import_skipped_images": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} image n'a pas pu être récupérée (trop volumineuse, ou absente d'Excalidraw+). Les dessins affichent un espace réservé à la place.",
         "countPlural=many": "{count} images n'ont pas pu être récupérées (trop volumineuses, ou absentes d'Excalidraw+). Les dessins affichent un espace réservé à la place.",
@@ -200,8 +245,13 @@
   ],
   "settings_import_failed": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} scène a échoué :",
         "countPlural=many": "{count} scènes ont échoué :",
@@ -212,8 +262,8 @@
   "settings_import_stop": "Arrêter",
   "settings_import_open_drawings": "Ouvrir les dessins",
   "settings_import_more": "Importer d'autres scènes",
-  "settings_import_files_title": "Importer des fichiers",
-  "settings_import_files_description": "Ajoutez des fichiers .excalidraw depuis votre ordinateur. Ils vont dans Privé. Les exports PNG et SVG qui contiennent la scène fonctionnent aussi. Pour placer des fichiers dans un dossier ou dans Équipe, ouvrez-le et déposez-les sur les dessins, ou déposez-les sur lui dans la barre latérale.",
+  "settings_import_files_title": "Importer des fichiers Excalidraw",
+  "settings_import_files_description": "Ajoutez des fichiers .excalidraw depuis votre ordinateur (les exports de scène PNG/SVG fonctionnent aussi). Ils iront dans votre espace actuel.",
   "settings_import_files_drop": "Déposez des fichiers ici, ou cliquez pour les choisir",
   "settings_tokens_title": "Jetons d'accès",
   "settings_tokens_description": "Pour les clients qui ne savent pas se connecter seuls. Un jeton voit ce que vous voyez, et peut créer des dessins et les mettre à la corbeille en votre nom.",
@@ -241,7 +291,7 @@
   "settings_assistants_chatgpt_tagline": "Web, avec les offres Business et Enterprise",
   "settings_assistants_claude_code_tagline": "Dans votre terminal",
   "settings_assistants_other_name": "Autres clients",
-  "settings_assistants_other_tagline": "Cursor, VS Code et tout client MCP",
+  "settings_assistants_other_tagline": "VS Code et tout client MCP",
   "settings_assistants_connected": "Connecté",
   "settings_assistants_connect": "Connecter",
   "settings_assistants_set_up": "Configurer",
@@ -250,17 +300,17 @@
   "settings_assistants_other_title": "Connecter un autre client",
   "settings_assistants_dialog_description": "Il agit en votre nom : il voit ce que vous voyez, et peut créer des dessins et les mettre à la corbeille. Les modifications d'un dessin attendent que vous les appliquiez.",
   "settings_assistants_unreachable_title": "{name} ne peut pas joindre cette instance",
-  "settings_assistants_unreachable_body": "{name} se connecte depuis ses propres serveurs, par Internet. Cette instance est sur un réseau privé, en HTTP simple, ou sur un port que {name} ne prend pas en charge. Utilisez Claude Code, ou publiez Excaliself sur une adresse HTTPS publique que {name} prend en charge.",
+  "settings_assistants_unreachable_body": "{name} se connecte depuis ses propres serveurs, par Internet. Cette instance est sur un réseau privé, en HTTP simple, ou sur un port que {name} ne prend pas en charge. Utilisez Claude Code, ou publiez Rakugaki sur une adresse HTTPS publique que {name} prend en charge.",
   "settings_assistants_claude_step_1": "Cliquez sur Ajouter à Claude. Claude s'ouvre avec les informations déjà remplies. Cliquez sur Continue.",
   "settings_assistants_claude_step_2": "Gardez OAuth comme méthode de connexion, choisissez Automatic registration (DCR) et cliquez sur Add.",
-  "settings_assistants_claude_step_3": "Quand Excaliself s'ouvre, cliquez sur Autoriser.",
+  "settings_assistants_claude_step_3": "Quand Rakugaki s'ouvre, cliquez sur Autoriser.",
   "settings_assistants_claude_add": "Ajouter à Claude",
   "settings_assistants_chatgpt_step_1": "Dans ChatGPT, ouvrez Plugins. Cliquez sur +, puis sur Add custom MCP server. Avec l'offre Business, seuls les administrateurs et propriétaires de l'espace de travail peuvent le faire ; avec Enterprise et Edu, les administrateurs choisissent qui le peut.",
-  "settings_assistants_chatgpt_step_2": "Nommez-le Excaliself, collez l'URL ci-dessous et choisissez OAuth.",
-  "settings_assistants_chatgpt_step_3": "Acceptez l'avertissement, cliquez sur Create as a plugin, puis installez-le. Quand Excaliself s'ouvre, cliquez sur Autoriser.",
+  "settings_assistants_chatgpt_step_2": "Nommez-le Rakugaki, collez l'URL ci-dessous et choisissez OAuth.",
+  "settings_assistants_chatgpt_step_3": "Acceptez l'avertissement, cliquez sur Create as a plugin, puis installez-le. Quand Rakugaki s'ouvre, cliquez sur Autoriser.",
   "settings_assistants_chatgpt_open": "Ouvrir ChatGPT",
   "settings_assistants_claude_code_step_1": "Lancez cette commande dans votre terminal.",
-  "settings_assistants_claude_code_step_2": "Dans Claude Code, lancez /mcp, choisissez excaliself et connectez-vous.",
+  "settings_assistants_claude_code_step_2": "Dans Claude Code, lancez /mcp, choisissez rakugaki et connectez-vous.",
   "settings_assistants_other_body": "Ajoutez un serveur Streamable HTTP avec cette URL. Un client compatible OAuth se connecte tout seul. Pour un client sans OAuth, créez un jeton d'accès.",
   "settings_assistants_url_label": "URL du serveur",
   "settings_assistants_command_label": "Commande",
@@ -280,8 +330,13 @@
   "settings_invites_empty": "Aucun lien d'invitation en attente",
   "settings_members_count": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} membre",
         "countPlural=many": "{count} membres",
@@ -312,8 +367,13 @@
   "settings_members_confirm_empty_team": "Le compte de {name} sera supprimé. Ce compte n'a aucun dessin ni dossier privé.",
   "settings_members_kept_team": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Son dessin d'équipe reste dans l'équipe ({count}).",
         "countPlural=many": "Ses dessins d'équipe restent dans l'équipe ({count}).",
@@ -330,8 +390,13 @@
   "settings_sessions_sign_out_others_failed": "Impossible de déconnecter les autres sessions",
   "drawings_import_files": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Import de {count} fichier",
         "countPlural=many": "Import de {count} fichiers",
@@ -343,8 +408,13 @@
   "drawings_import_failed_one": "Impossible d'importer {name}",
   "drawings_import_failed": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Impossible d'importer {count} fichier",
         "countPlural=many": "Impossible d'importer {count} fichiers",
@@ -356,8 +426,13 @@
   "drawings_import_failed_names": "Impossible d'importer {names}.",
   "drawings_import_skipped_images": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} image n'a pas pu être récupérée. Les dessins affichent un espace réservé.",
         "countPlural=many": "{count} images n'ont pas pu être récupérées. Les dessins affichent un espace réservé.",
@@ -367,8 +442,13 @@
   ],
   "drawings_import_imported": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} dessin importé",
         "countPlural=many": "{count} dessins importés",
@@ -401,8 +481,13 @@
   "spaces_moved": "Déplacé vers Équipe",
   "spaces_moved_many": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} dessin déplacé vers Équipe",
         "countPlural=many": "{count} dessins déplacés vers Équipe",
@@ -435,8 +520,13 @@
   "gallery_selection_clear": "Effacer la sélection",
   "gallery_selection_count": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} sélectionné",
         "countPlural=many": "{count} sélectionnés",
@@ -448,8 +538,13 @@
   "gallery_selection_export": "Exporter",
   "gallery_selection_exporting": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Export de {count} dessin",
         "countPlural=many": "Export de {count} dessins",
@@ -460,8 +555,13 @@
   "gallery_selection_export_failed": "Impossible d'exporter",
   "gallery_selection_team_title": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Déplacer {count} dessin vers Équipe ?",
         "countPlural=many": "Déplacer {count} dessins vers Équipe ?",
@@ -475,8 +575,13 @@
   "trash_moved": "Mis à la corbeille",
   "trash_moved_many": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} dessin mis à la corbeille",
         "countPlural=many": "{count} dessins mis à la corbeille",
@@ -492,8 +597,13 @@
   "trash_purges_today": "Supprimé aujourd'hui",
   "trash_purges_in": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Supprimé dans {count} jour",
         "countPlural=many": "Supprimé dans {count} jours",
@@ -512,8 +622,13 @@
   "trash_deleting": "Suppression…",
   "trash_item_count": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} élément",
         "countPlural=many": "{count} éléments",
@@ -535,7 +650,7 @@
   "sidebar_open": "Ouvrir la barre latérale",
   "sidebar_sign_out": "Se déconnecter",
   "sidebar_star_dismiss": "Fermer",
-  "sidebar_star_title": "Excaliself vous plaît ?",
+  "sidebar_star_title": "Rakugaki vous plaît ?",
   "sidebar_star_body": "Une étoile sur GitHub aide d'autres personnes à le découvrir.",
   "sidebar_star_link": "Mettre une étoile sur GitHub",
   "spaces_private": "Privé",
@@ -694,8 +809,13 @@
   "drawing_trashed_purge_today": "Ce dessin sera définitivement supprimé aujourd'hui.",
   "drawing_trashed_purge_in": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Ce dessin sera définitivement supprimé dans {count} jour.",
         "countPlural=many": "Ce dessin sera définitivement supprimé dans {count} jours.",
@@ -728,8 +848,13 @@
   "drawing_edit_legend_removed": "Supprimé",
   "collab_live_count": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} personne est dans ce dessin",
         "countPlural=many": "{count} personnes sont dans ce dessin",
@@ -740,8 +865,13 @@
   "collab_live_named": "{name} est dans ce dessin",
   "collab_others_here": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} autre personne ici",
         "countPlural=many": "{count} autres personnes ici",
@@ -770,8 +900,13 @@
   "comments_title": "Commentaires",
   "comments_button_unread": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Commentaires, {count} non lu",
         "countPlural=many": "Commentaires, {count} non lus",
@@ -781,8 +916,13 @@
   ],
   "comments_button_open": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Commentaires, {count} ouvert",
         "countPlural=many": "Commentaires, {count} ouverts",
@@ -816,8 +956,13 @@
   "comments_submit": "Commenter",
   "comments_pin_label": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "Commentaire de {name}, {count} commentaire",
         "countPlural=many": "Commentaire de {name}, {count} commentaires",
@@ -835,8 +980,13 @@
   "comments_unread": "Non lu",
   "comments_replies": [
     {
-      "declarations": ["input count", "local countPlural = count: plural"],
-      "selectors": ["countPlural"],
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
       "match": {
         "countPlural=one": "{count} réponse",
         "countPlural=many": "{count} réponses",
@@ -870,7 +1020,7 @@
   "auth_sso_failed": "Impossible de lancer la connexion",
   "auth_or": "ou",
   "auth_login_title": "Bon retour parmi nous",
-  "auth_login_subtitle": "Connectez-vous à votre compte Excaliself",
+  "auth_login_subtitle": "Connectez-vous à votre compte Rakugaki",
   "auth_login_sso_no_account": "Aucun compte n'existe pour cette adresse e-mail. Demandez une invitation à votre administrateur.",
   "auth_login_sso_not_linked": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec votre mot de passe.",
   "auth_login_failed": "La connexion a échoué. Réessayez.",
@@ -910,11 +1060,11 @@
   "auth_reset_error_invalid_link": "Lien de réinitialisation non valide ou expiré",
   "oauth_page_title": "Connecter une application",
   "oauth_invalid_title": "Impossible de connecter cette application",
-  "oauth_unknown_client": "Cette application n'est pas enregistrée dans Excaliself. Ajoutez-la à nouveau.",
+  "oauth_unknown_client": "Cette application n'est pas enregistrée dans Rakugaki. Ajoutez-la à nouveau.",
   "oauth_unknown_redirect": "Cette application demande à revenir vers une adresse qu'elle n'a pas enregistrée.",
-  "oauth_go_home": "Aller sur Excaliself",
+  "oauth_go_home": "Aller sur Rakugaki",
   "oauth_title": "Connecter {client}",
-  "oauth_subtitle": "à votre compte Excaliself",
+  "oauth_subtitle": "à votre compte Rakugaki",
   "oauth_signed_in_as": "Connecté en tant que",
   "oauth_can_intro": "{client} agira en votre nom. Il peut :",
   "oauth_can_see": "Voir les dessins et dossiers que vous voyez",
@@ -931,7 +1081,7 @@
   "oauth_returning_title": "Retour à l'application",
   "oauth_returning_subtitle": "Un instant",
   "guest_loading": "Chargement du dessin",
-  "guest_go_home": "Aller sur Excaliself",
+  "guest_go_home": "Aller sur Rakugaki",
   "guest_try_again": "Réessayer",
   "guest_dead_title": "Ce lien n'est plus actif",
   "guest_dead_subtitle": "Le propriétaire du dessin l'a peut-être désactivé ou remplacé.",
@@ -941,7 +1091,7 @@
   "guest_full_subtitle": "Trop de personnes le modifient en ce moment. Réessayez dans quelques minutes.",
   "guest_throttled_title": "Trop de tentatives",
   "guest_throttled_subtitle": "Ce réseau vient d'ouvrir beaucoup de liens. Réessayez dans une minute.",
-  "guest_made_with": "Fait avec Excaliself",
+  "guest_made_with": "Fait avec Rakugaki",
   "guest_sign_in": "Se connecter",
   "guest_your_name": "Votre nom",
   "guest_shared": "Partagé",
@@ -950,12 +1100,12 @@
   "guest_gate_subtitle": "« {name} » est partagé avec les membres de cette instance",
   "guest_gate_return": "Vous reviendrez au dessin juste après vous être connecté.",
   "offline_title": "Dessins hors ligne",
-  "offline_back": "Retour à Excaliself",
+  "offline_back": "Retour à Rakugaki",
   "offline_opening": "Ouverture des dessins hors ligne…",
   "offline_needs_https": "Les dessins hors ligne nécessitent HTTPS ou localhost.",
   "offline_turned_off": "Les dessins hors ligne sont désactivés dans ce navigateur. Activez-les dans les Paramètres.",
   "offline_storage_unavailable": "Le stockage de ce navigateur n'est pas disponible.",
-  "offline_sign_in_first": "Connectez-vous et ouvrez Excaliself dans ce navigateur pour utiliser les dessins hors ligne.",
+  "offline_sign_in_first": "Connectez-vous et ouvrez Rakugaki dans ce navigateur pour utiliser les dessins hors ligne.",
   "offline_new_name": "Nom du nouveau dessin",
   "offline_create": "Créer un dessin",
   "offline_create_failed": "Impossible de créer un dessin sur cet appareil",
@@ -983,5 +1133,50 @@
   "settings_offline_turn_off": "Désactiver",
   "settings_offline_pending": "Certaines modifications sur cet appareil ne sont pas encore synchronisées. Rétablissez la connexion à cette instance, puis réessayez.",
   "settings_offline_open": "Un dessin est ouvert dans un autre onglet. Fermez-le, puis réessayez.",
-  "settings_offline_failed": "Impossible de modifier les dessins hors ligne"
+  "settings_offline_failed": "Impossible de modifier les dessins hors ligne",
+  "sidebar_import_excalidraw": "Importer Excalidraw",
+  "sidebar_space_tip": "Les dessins privés ne sont visibles que par vous. Les dessins d’équipe sont partagés avec tout le monde dans cet espace.",
+  "sidebar_invite_teammate": "Inviter un coéquipier",
+  "settings_import_plus_summary": "Avancé — clé API",
+  "share_create_hint": "Le privé reste à vous jusqu’au partage. L’équipe est visible pour chaque membre. Un lien de partage laisse entrer des personnes précises sans déplacer le dessin vers Équipe.",
+  "comments_error_bad_mention": "Une de ces personnes ne peut pas voir ce dessin.",
+  "notifications_title": "Notifications",
+  "notifications_empty": "Aucune notification pour le moment.",
+  "notifications_mark_all_read": "Tout marquer comme lu",
+  "notifications_mention_title": "{name} vous a mentionné sur {drawing}",
+  "settings_assistants_cursor_tagline": "IDE et agents",
+  "settings_assistants_muse_name": "Muse AI",
+  "settings_assistants_muse_tagline": "Muse AI",
+  "settings_assistants_cursor_step_1": "Dans Grok Build (Cursor), ouvrez Réglages → MCP.",
+  "settings_assistants_cursor_step_2": "Ajoutez un serveur Streamable HTTP et collez l’URL ci-dessous. Préférez OAuth si proposé ; sinon utilisez un jeton d’accès.",
+  "settings_assistants_cursor_step_3": "Quand Rakugaki s’ouvre, cliquez sur Autoriser (OAuth) ou collez le jeton dans Grok Build.",
+  "settings_assistants_muse_step_1": "Dans Muse AI, ouvrez les paramètres des connecteurs.",
+  "settings_assistants_muse_step_2": "Ajoutez un serveur Streamable HTTP avec l’URL ci-dessous.",
+  "settings_assistants_muse_step_3": "Connectez-vous avec OAuth si proposé, ou créez un jeton d’accès et collez-le dans Muse.",
+  "settings_assistants_cursor_name": "Grok Build",
+  "welcome_title": "Bienvenue sur Rakugaki",
+  "welcome_lead": "Rakugaki est un tableau blanc partagé pour votre équipe — basé sur Excalidraw, avec des espaces privés et d’équipe, des commentaires et des aides qui restent sur le tableau.",
+  "welcome_bullet_spaces": "Les dessins privés sont à vous seuls ; les dessins d’équipe se mettent à jour en direct pour chaque membre.",
+  "welcome_bullet_comments": "Laissez des commentaires sur le canevas et mentionnez des coéquipiers avec @.",
+  "welcome_bullet_assistants": "Des assistants optionnels (Grok Build, Muse) peuvent aider quand vous les activez.",
+  "welcome_bullet_handwriting": "Les polices manuscrites incluent les glyphes vietnamiens.",
+  "welcome_bullet_import": "Importez des fichiers .excalidraw ou .png depuis la barre latérale.",
+  "welcome_cta": "Got it",
+  "whats_new_title": "Nouveautés",
+  "whats_new_date": "Shipped {date}",
+  "whats_new_dont_remind": "Ne plus me rappeler cette mise à jour",
+  "whats_new_cta": "Got it",
+  "sidebar_language": "Langue",
+  "template_blank": "Tableau vide",
+  "template_workshop": "Ordre du jour d’atelier",
+  "template_architecture": "Esquisse système",
+  "template_meeting": "Notes de réunion",
+  "template_pitch": "Storyboard de pitch",
+  "template_retro": "Rétro de sprint",
+  "template_user_journey": "Parcours utilisateur",
+  "template_picker_label": "Partir de",
+  "export_excalidraw": "Download .excalidraw",
+  "export_png": "Télécharger PNG",
+  "share_quick_hint": "Copiez le lien, puis choisissez qui peut l’ouvrir et s’il peut modifier.",
+  "search_boards_hint": "Rechercher..."
 }

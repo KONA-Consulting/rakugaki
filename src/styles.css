@@ -69,10 +69,10 @@ code {
   --sidebar-accent-foreground: #18181b;
   --sidebar-border: rgba(9, 9, 11, 0.1);
   --sidebar-ring: rgba(111, 102, 201, 0.45);
-  --iris: #6f66c9;
-  --iris-strong: #453da5;
-  --iris-muted: rgba(111, 102, 201, 0.1);
-  --iris-ring: rgba(111, 102, 201, 0.14);
+  --iris: #8b0000;
+  --iris-strong: #5c0000;
+  --iris-muted: rgba(139, 0, 0, 0.10);
+  --iris-ring: rgba(139, 0, 0, 0.16);
   /* The palette's one green, spent only on the live badge (canvas sharing
      spec §1.5) — "someone else is in this drawing right now". Iris is the
      accent; this reads as a different kind of fact, not a second accent. */
@@ -145,10 +145,10 @@ code {
   --sidebar-accent-foreground: #e4e4e7;
   --sidebar-border: rgba(255, 255, 255, 0.08);
   --sidebar-ring: rgba(141, 133, 214, 0.55);
-  --iris: #8d85d6;
-  --iris-strong: #b6b0e8;
-  --iris-muted: rgba(141, 133, 214, 0.14);
-  --iris-ring: rgba(141, 133, 214, 0.2);
+  --iris: #c45c5c;
+  --iris-strong: #e8a0a0;
+  --iris-muted: rgba(196, 92, 92, 0.16);
+  --iris-ring: rgba(196, 92, 92, 0.22);
   /* Lifted for AA on the dark sidebar, like iris above it. */
   --live: #6ee7b7;
   --live-muted: rgba(52, 211, 153, 0.15);
@@ -322,4 +322,9 @@ code {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* KONA: strip Excalidraw.com promo links from the Help (? ) dialog */
+.excalidraw .HelpDialog__header {
+  display: none !important;
 }

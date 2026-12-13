@@ -7,11 +7,14 @@ export const LIBRARY_CHANGED = "library"
 export const EDITS_CHANGED = "edits"
 /** A drawing's comment threads changed. Open drawings refetch theirs. */
 export const COMMENTS_CHANGED = "comments"
+/** The caller's notification inbox changed (e.g. a new @mention). */
+export const NOTIFICATIONS_CHANGED = "notifications"
 export type ListUpdate =
   | typeof LISTS_CHANGED
   | typeof LIBRARY_CHANGED
   | typeof EDITS_CHANGED
   | typeof COMMENTS_CHANGED
+  | typeof NOTIFICATIONS_CHANGED
 export const PING = "ping"
 export const PONG = "pong"
 

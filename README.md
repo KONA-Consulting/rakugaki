@@ -2,19 +2,21 @@
   <img src="public/favicon.svg" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">Excaliself</h1>
+<h1 align="center">KONA Rakugaki</h1>
 
 <p align="center">
-  Self-hosted Excalidraw with live collaboration, accounts, folders, and search.<br>
-  The <a href="https://excalidraw.com">Excalidraw</a> canvas in a small self-hosted app: live collaboration,
-  a shared team space, folders, and search, with every drawing stored in your own Postgres.
+  <b>KONA Consulting’s</b> branded fork of
+  <a href="https://github.com/maciekzygmunt/excaliself">Excaliself</a> — self-hosted
+  <a href="https://excalidraw.com">Excalidraw</a> with live collaboration, folders,
+  comments, team library, and an <b>MCP server</b> for AI assistants (OAuth or personal access token).<br>
+  Drawings stay in your Postgres; the app does not need an LLM API key.
 </p>
 
 <p align="center">
-  <a href="https://excaliself.com"><b>Website</b></a> ·
-  <a href="https://excaliself.com/docs/"><b>Docs</b></a> ·
-  <a href="README.zh-CN.md"><b>简体中文</b></a> ·
-  <a href="https://x.com/0xzygmunt"><b>X</b></a>
+  <a href="https://github.com/KONA-Consulting/rakugaki-mcp-client"><b>MCP client setup</b></a> ·
+  <a href="UPSTREAM.md"><b>Upstream &amp; licence</b></a> ·
+  <a href="https://excaliself.com/docs/"><b>Excaliself docs</b></a> ·
+  <a href="README.zh-CN.md"><b>简体中文</b></a>
 </p>
 
 <p align="center">
@@ -75,8 +77,8 @@ migrations when it starts, so updating is running a newer image.
 
 ```bash
 mkdir excaliself && cd excaliself
-curl -fsSLO https://raw.githubusercontent.com/maciekzygmunt/excaliself/main/docker-compose.yaml
-curl -fsSL -o .env https://raw.githubusercontent.com/maciekzygmunt/excaliself/main/.env.example
+curl -fsSLO https://raw.githubusercontent.com/KONA-Consulting/rakugaki/main/docker-compose.yaml
+curl -fsSL -o .env https://raw.githubusercontent.com/KONA-Consulting/rakugaki/main/.env.example
 # set POSTGRES_PASSWORD, BETTER_AUTH_SECRET, and BASE_URL in .env
 docker compose up -d
 ```

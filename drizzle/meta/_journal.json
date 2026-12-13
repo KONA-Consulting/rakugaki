@@ -141,6 +141,20 @@
       "when": 1795974291571,
       "tag": "0019_share_permission",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797000000000,
+      "tag": "0020_mentions_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797100000000,
+      "tag": "0021_instance_settings",
+      "breakpoints": true
     }
   ]
 }

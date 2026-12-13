@@ -1,0 +1,1152 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "time_just_now": "vừa xong",
+  "count_drawings": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} bản vẽ",
+        "countPlural=*": "{count} bản vẽ"
+      }
+    }
+  ],
+  "count_folders": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} thư mục",
+        "countPlural=*": "{count} thư mục"
+      }
+    }
+  ],
+  "settings_title": "Cài đặt",
+  "settings_nav_label": "Các mục cài đặt",
+  "settings_nav_account": "Tài khoản",
+  "settings_nav_import": "Nhập",
+  "settings_nav_assistants": "Trợ lý AI",
+  "settings_nav_instance": "Phiên bản",
+  "settings_nav_members": "Thành viên",
+  "settings_nav_invites": "Lời mời",
+  "settings_cancel": "Hủy",
+  "settings_done": "Xong",
+  "settings_revoke": "Thu hồi",
+  "settings_copy": "Sao chép",
+  "settings_copied": "Đã sao chép",
+  "settings_deleting": "Đang xóa…",
+  "settings_cannot_undo": "Không thể hoàn tác thao tác này.",
+  "settings_last_used": "Dùng lần cuối {ago}",
+  "settings_never_used": "Chưa từng dùng",
+  "settings_signin_title": "Đăng nhập",
+  "settings_signin_sso": "Bạn đăng nhập bằng {#em}{email}{/em} qua đăng nhập một lần. Để có thêm mật khẩu, hãy nhờ quản trị viên gửi liên kết đặt mật khẩu.",
+  "settings_profile_title": "Hồ sơ",
+  "settings_profile_description": "Cách bạn hiện với người khác trên phiên bản này",
+  "settings_profile_name_label": "Tên hiển thị",
+  "settings_profile_name_hint": "Tùy chọn — nếu để trống, hệ thống dùng phần trước @ trong email của bạn.",
+  "settings_email_title": "Email",
+  "settings_email_description": "Bạn đăng nhập bằng {#em}{email}{/em}. Thay đổi có hiệu lực ngay.",
+  "settings_email_new_label": "Email mới",
+  "settings_email_invalid": "Nhập một email hợp lệ",
+  "settings_email_taken": "Email này đã được sử dụng",
+  "settings_email_updated": "Đã cập nhật email đăng nhập",
+  "settings_email_submit": "Đổi email",
+  "settings_email_submitting": "Đang đổi email...",
+  "settings_password_title": "Mật khẩu",
+  "settings_password_description": "Đổi mật khẩu sẽ đăng xuất bạn khỏi mọi thiết bị khác.",
+  "settings_password_current_label": "Mật khẩu hiện tại",
+  "settings_password_current_required": "Nhập mật khẩu hiện tại của bạn",
+  "settings_password_incorrect": "Mật khẩu không đúng",
+  "settings_password_new_label": "Mật khẩu mới",
+  "settings_password_too_short": "Phải có ít nhất 8 ký tự",
+  "settings_password_change_failed": "Không đổi được mật khẩu",
+  "settings_password_changed": "Đã đổi mật khẩu — các phiên khác đã bị đăng xuất",
+  "settings_password_submit": "Đổi mật khẩu",
+  "settings_password_submitting": "Đang đổi mật khẩu...",
+  "settings_sessions_title": "Phiên đăng nhập",
+  "settings_sessions_description": "Các thiết bị hiện đang đăng nhập vào tài khoản của bạn",
+  "settings_sessions_current": "Phiên hiện tại",
+  "settings_sessions_device": "{browser} trên {system}",
+  "settings_sessions_unknown_device": "Thiết bị không xác định",
+  "settings_sessions_sign_out_others": "Đăng xuất tất cả phiên khác",
+  "settings_appearance_title": "Giao diện",
+  "settings_appearance_description": "Chỉ áp dụng cho trình duyệt này",
+  "settings_appearance_theme": "Chủ đề",
+  "settings_appearance_canvas": "Canvas",
+  "settings_appearance_light": "Sáng",
+  "settings_appearance_dark": "Tối",
+  "settings_appearance_system": "Hệ thống",
+  "settings_appearance_match_app": "Theo ứng dụng",
+  "settings_appearance_language": "Ngôn ngữ",
+  "settings_appearance_language_hint": "Dịch toàn bộ ứng dụng",
+  "settings_danger_title": "Vùng nguy hiểm",
+  "settings_danger_description": "Không thể hoàn tác. Mọi thứ bạn sở hữu sẽ bị xóa cùng tài khoản.",
+  "settings_danger_description_team": "Không thể hoàn tác. Nội dung riêng tư của bạn sẽ bị xóa cùng tài khoản. Bản vẽ Nhóm vẫn được giữ.",
+  "settings_danger_delete": "Xóa tài khoản",
+  "settings_danger_delete_hint": "Xóa vĩnh viễn tài khoản và toàn bộ bản vẽ cùng thư mục của bạn.",
+  "settings_danger_delete_hint_team": "Xóa vĩnh viễn tài khoản và toàn bộ bản vẽ cùng thư mục riêng tư của bạn.",
+  "settings_danger_sole_admin": "Bạn là quản trị viên duy nhất của phiên bản này. Hãy nâng một thành viên khác lên quản trị viên trước khi xóa tài khoản.",
+  "settings_danger_delete_failed": "Không xóa được tài khoản của bạn",
+  "settings_danger_confirm_title": "Xóa tài khoản của bạn?",
+  "settings_danger_counts_failed": "Không tải được số lượng nội dung của bạn. Đóng hộp thoại này rồi thử lại.",
+  "settings_danger_confirm_loading": "Thao tác này sẽ xóa tài khoản và xóa vĩnh viễn toàn bộ nội dung của bạn. Không thể hoàn tác.",
+  "settings_danger_confirm_contents": "Thao tác này sẽ xóa tài khoản và xóa vĩnh viễn {contents} của bạn.",
+  "settings_danger_confirm_empty": "Thao tác này sẽ xóa tài khoản của bạn. Bạn không có bản vẽ hay thư mục nào.",
+  "settings_danger_confirm_empty_team": "Thao tác này sẽ xóa tài khoản của bạn. Bạn không có bản vẽ hay thư mục riêng tư nào.",
+  "settings_danger_kept_team": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Bản vẽ Nhóm ({count}) của bạn vẫn thuộc về nhóm.",
+        "countPlural=*": "Các bản vẽ Nhóm ({count}) của bạn vẫn thuộc về nhóm."
+      }
+    }
+  ],
+  "settings_import_title": "Nhập từ Excalidraw+",
+  "settings_import_beta": "(Beta)",
+  "settings_import_description_admin": "Mang scene và hình ảnh sang. Bộ sưu tập dùng chung trở thành thư mục trong Nhóm, còn scene riêng tư của bạn vào Riêng tư.",
+  "settings_import_description_member": "Mang scene và hình ảnh riêng tư của bạn sang. Chúng vào Riêng tư. Quản trị viên sẽ nhập các bộ sưu tập dùng chung.",
+  "settings_import_key_label": "Khóa API Excalidraw+",
+  "settings_import_key_hint_create": "Tạo một khóa trong Excalidraw+ tại cài đặt workspace ({#link}cách làm{/link}).",
+  "settings_import_key_hint_admin": "Khóa cá nhân (bắt đầu bằng uk-) cũng mang theo scene riêng tư của bạn.",
+  "settings_import_key_hint_member": "Dùng khóa cá nhân (bắt đầu bằng uk-).",
+  "settings_import_key_hint_access": "Quyền đọc là đủ. Khóa chỉ dùng cho lần nhập này và không được lưu.",
+  "settings_import_find": "Tìm scene",
+  "settings_import_finding": "Đang tìm scene...",
+  "settings_import_error_generic": "Đã xảy ra lỗi",
+  "settings_import_error_unreachable": "Không kết nối được tới Excalidraw+",
+  "settings_import_error_key_rejected": "Excalidraw+ không chấp nhận khóa này",
+  "settings_import_error_status": "Excalidraw+ trả lời {status}: {message}",
+  "settings_import_error_admins_only": "Chỉ quản trị viên mới nhập được bộ sưu tập dùng chung",
+  "settings_import_error_workspace_key": "Khóa workspace không đọc được scene riêng tư của bạn. Hãy dùng khóa cá nhân (uk-…).",
+  "settings_import_error_unreadable": "Excalidraw+ gửi dữ liệu mà lần nhập này không đọc được",
+  "settings_import_untitled": "Chưa đặt tên",
+  "settings_import_found": "{scenes} {collections}.",
+  "settings_import_found_scenes": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã tìm thấy {count} scene",
+        "countPlural=*": "Đã tìm thấy {count} scene"
+      }
+    }
+  ],
+  "settings_import_found_collections": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "trong {count} bộ sưu tập",
+        "countPlural=*": "trong {count} bộ sưu tập"
+      }
+    }
+  ],
+  "settings_import_already_imported": "{count} đã được nhập trước đó.",
+  "settings_import_workspace_key": "Đây là khóa workspace nên scene riêng tư của bạn không được bao gồm. Dùng khóa cá nhân để mang chúng theo.",
+  "settings_import_nothing_new": "Không có gì mới để nhập",
+  "settings_import_start": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Nhập {count} scene",
+        "countPlural=*": "Nhập {count} scene"
+      }
+    }
+  ],
+  "settings_import_use_another_key": "Dùng khóa khác",
+  "settings_import_progress_label": "Tiến trình nhập",
+  "settings_import_importing": "Đang nhập {current} / {total}",
+  "settings_import_imported": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã nhập {count} scene.",
+        "countPlural=*": "Đã nhập {count} scene."
+      }
+    }
+  ],
+  "settings_import_stopped": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã dừng. Đã nhập {count} scene.",
+        "countPlural=*": "Đã dừng. Đã nhập {count} scene."
+      }
+    }
+  ],
+  "settings_import_skipped_images": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} hình ảnh không mang sang được (quá lớn hoặc thiếu trên Excalidraw+). Bản vẽ sẽ hiện chỗ giữ chỗ thay thế.",
+        "countPlural=*": "{count} hình ảnh không mang sang được (quá lớn hoặc thiếu trên Excalidraw+). Bản vẽ sẽ hiện chỗ giữ chỗ thay thế."
+      }
+    }
+  ],
+  "settings_import_failed": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} scene thất bại:",
+        "countPlural=*": "{count} scene thất bại:"
+      }
+    }
+  ],
+  "settings_import_stop": "Dừng",
+  "settings_import_open_drawings": "Mở bản vẽ",
+  "settings_import_more": "Nhập thêm",
+  "settings_import_files_title": "Nhập tệp Excalidraw",
+  "settings_import_files_description": "Thêm tệp .excalidraw từ máy tính (xuất cảnh PNG/SVG cũng được). Chúng sẽ vào không gian hiện tại của bạn.",
+  "settings_import_files_drop": "Thả tệp vào đây, hoặc bấm để chọn",
+  "settings_tokens_title": "Token truy cập",
+  "settings_tokens_description": "Dành cho client không tự đăng nhập được. Token nhìn thấy những gì bạn thấy và có thể tạo cũng như chuyển bản vẽ vào thùng rác thay bạn.",
+  "settings_tokens_new": "Token mới",
+  "settings_tokens_empty": "Chưa có token truy cập",
+  "settings_tokens_created": "Tạo {ago}",
+  "settings_tokens_revoke_failed": "Không thu hồi được token",
+  "settings_tokens_copy_title": "Sao chép token của bạn",
+  "settings_tokens_copy_description": "Bạn sẽ không thấy lại token này. Ai có nó đều có thể đọc bản vẽ của bạn và tạo bản vẽ mới thay bạn, cho đến khi bạn thu hồi.",
+  "settings_tokens_token_label": "Token",
+  "settings_tokens_claude_code_label": "Thêm vào Claude Code",
+  "settings_tokens_new_title": "Token truy cập mới",
+  "settings_tokens_new_description": "Đặt tên theo client hoặc thiết bị sẽ dùng token.",
+  "settings_tokens_name_label": "Tên",
+  "settings_tokens_name_placeholder": "Claude Code trên laptop của tôi",
+  "settings_tokens_create_failed": "Không tạo được token",
+  "settings_tokens_create": "Tạo token",
+  "settings_tokens_creating": "Đang tạo…",
+  "settings_apps_connected": "Đã kết nối {ago}",
+  "settings_apps_disconnect": "Ngắt kết nối",
+  "settings_apps_disconnect_failed": "Không ngắt kết nối được ứng dụng",
+  "settings_assistants_title": "Trợ lý AI",
+  "settings_assistants_description": "Kết nối trợ lý để tìm, đọc và vẽ sơ đồ thay bạn.",
+  "settings_assistants_claude_tagline": "Web, máy tính và di động",
+  "settings_assistants_chatgpt_tagline": "Web, trên gói Business và Enterprise",
+  "settings_assistants_claude_code_tagline": "Trong terminal của bạn",
+  "settings_assistants_other_name": "Client khác",
+  "settings_assistants_other_tagline": "VS Code và mọi máy khách MCP",
+  "settings_assistants_connected": "Đã kết nối",
+  "settings_assistants_connect": "Kết nối",
+  "settings_assistants_set_up": "Thiết lập",
+  "settings_assistants_unreachable_short": "Không tới được phiên bản này",
+  "settings_assistants_connect_title": "Kết nối {name}",
+  "settings_assistants_other_title": "Kết nối client khác",
+  "settings_assistants_dialog_description": "Nó hành động thay bạn. Nó nhìn thấy những gì bạn thấy và có thể tạo cũng như chuyển bản vẽ vào thùng rác. Thay đổi trên bản vẽ chỉ áp dụng khi bạn đồng ý.",
+  "settings_assistants_unreachable_title": "{name} không tới được phiên bản này",
+  "settings_assistants_unreachable_body": "{name} kết nối từ máy chủ của nó qua internet. Phiên bản này đang ở mạng riêng, dùng HTTP thuần, hoặc cổng mà {name} không hỗ trợ. Hãy dùng Claude Code, hoặc đưa KONA Rakugaki lên địa chỉ HTTPS công khai mà {name} hỗ trợ.",
+  "settings_assistants_claude_step_1": "Bấm Thêm vào Claude. Claude mở sẵn thông tin. Bấm Continue.",
+  "settings_assistants_claude_step_2": "Giữ OAuth làm phương thức đăng nhập, chọn Automatic registration (DCR), rồi bấm Add.",
+  "settings_assistants_claude_step_3": "Khi Rakugaki mở, bấm Cho phép.",
+  "settings_assistants_claude_add": "Thêm vào Claude",
+  "settings_assistants_chatgpt_step_1": "Trong ChatGPT, mở Plugins. Bấm +, rồi Add custom MCP server. Trên gói Business, chỉ quản trị viên và chủ workspace mới làm được; trên Enterprise và Edu, quản trị viên quyết định ai được phép.",
+  "settings_assistants_chatgpt_step_2": "Đặt tên Rakugaki, dán URL bên dưới, và chọn OAuth.",
+  "settings_assistants_chatgpt_step_3": "Chấp nhận cảnh báo, bấm Create as a plugin, rồi cài đặt. Khi Rakugaki mở, bấm Cho phép.",
+  "settings_assistants_chatgpt_open": "Mở ChatGPT",
+  "settings_assistants_claude_code_step_1": "Chạy lệnh này trong terminal của bạn.",
+  "settings_assistants_claude_code_step_2": "Trong Claude Code, chạy /mcp, chọn rakugaki, rồi đăng nhập.",
+  "settings_assistants_other_body": "Thêm máy chủ Streamable HTTP với URL này. Client có OAuth sẽ tự đăng nhập. Với client không có OAuth, hãy tạo token truy cập.",
+  "settings_assistants_url_label": "URL máy chủ",
+  "settings_assistants_command_label": "Lệnh",
+  "settings_instance_title": "Giới thiệu",
+  "settings_instance_description": "Tóm tắt phiên bản này.",
+  "settings_instance_version": "Phiên bản",
+  "settings_instance_users": "Người dùng",
+  "settings_instance_drawings": "Bản vẽ",
+  "settings_instance_storage": "Dung lượng đã dùng",
+  "settings_instance_release_notes": "Ghi chú phát hành trên GitHub",
+  "settings_instance_star": "Gắn sao trên GitHub",
+  "settings_instance_follow": "Theo dõi trên X",
+  "settings_invites_description": "Liên kết dùng một lần để thêm thành viên. Mỗi liên kết hết hạn sau 7 ngày — sao chép liên kết đang chờ để gửi lại.",
+  "settings_invites_generate": "Tạo liên kết",
+  "settings_invites_generating": "Đang tạo...",
+  "settings_invites_expires": "Hết hạn {date}",
+  "settings_invites_empty": "Không có liên kết mời đang chờ",
+  "settings_members_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} thành viên",
+        "countPlural=*": "{count} thành viên"
+      }
+    }
+  ],
+  "settings_members_joined": "Tham gia {date}",
+  "settings_members_role_admin": "Quản trị viên",
+  "settings_members_role_member": "Thành viên",
+  "settings_members_role_label": "Vai trò của {name}",
+  "settings_members_role_change_failed": "Không đổi được vai trò",
+  "settings_members_last_admin": "Không thể hạ cấp quản trị viên cuối cùng.",
+  "settings_members_actions": "Thao tác với {name}",
+  "settings_members_reset_password": "Đặt lại mật khẩu",
+  "settings_members_reset_pending": "Liên kết đặt lại đang chờ",
+  "settings_members_reset_copied": "Đã sao chép liên kết đặt lại — dùng một lần, có hiệu lực 24 giờ",
+  "settings_members_reset_copy_failed": "Không sao chép được liên kết đặt lại — hãy tạo lại",
+  "settings_members_reset_create_failed": "Không tạo được liên kết đặt lại",
+  "settings_members_reset_revoke_failed": "Không thu hồi được liên kết đặt lại",
+  "settings_members_delete": "Xóa người dùng",
+  "settings_members_delete_title": "Xóa {name}?",
+  "settings_members_delete_failed": "Không xóa được {name}",
+  "settings_members_counts_failed": "Không tải được số lượng nội dung của {name}. Đóng hộp thoại này rồi thử lại.",
+  "settings_members_confirm_loading": "Thao tác này sẽ xóa tài khoản của {name} và xóa vĩnh viễn toàn bộ nội dung của họ. Không thể hoàn tác.",
+  "settings_members_confirm_contents": "Thao tác này sẽ xóa tài khoản của {name} và xóa vĩnh viễn {contents} của họ.",
+  "settings_members_confirm_empty": "Thao tác này sẽ xóa tài khoản của {name}. Họ không có bản vẽ hay thư mục nào.",
+  "settings_members_confirm_empty_team": "Thao tác này sẽ xóa tài khoản của {name}. Họ không có bản vẽ hay thư mục riêng tư nào.",
+  "settings_members_kept_team": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Bản vẽ Nhóm ({count}) của họ vẫn thuộc về nhóm.",
+        "countPlural=*": "Các bản vẽ Nhóm ({count}) của họ vẫn thuộc về nhóm."
+      }
+    }
+  ],
+  "settings_members_demote_title": "Rời vai trò quản trị viên?",
+  "settings_members_demote_description": "Bạn sẽ ngay lập tức mất quyền truy cập cài đặt phiên bản như thành viên và lời mời. Quản trị viên khác phải nâng bạn lên lại.",
+  "settings_members_demote": "Hạ cấp tôi",
+  "settings_members_demoting": "Đang hạ cấp…",
+  "settings_profile_save_failed": "Không lưu được tên hiển thị",
+  "settings_sessions_revoke_failed": "Không thu hồi được phiên",
+  "settings_sessions_sign_out_others_failed": "Không đăng xuất được tất cả phiên khác",
+  "drawings_import_files": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đang nhập {count} tệp",
+        "countPlural=*": "Đang nhập {count} tệp"
+      }
+    }
+  ],
+  "drawings_import_progress": "Đang nhập {current} / {total}",
+  "drawings_import_failed_one": "Không nhập được {name}",
+  "drawings_import_failed": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Không nhập được {count} tệp",
+        "countPlural=*": "Không nhập được {count} tệp"
+      }
+    }
+  ],
+  "drawings_import_supported": "Thả tệp .excalidraw, hoặc xuất .png và .svg có kèm scene.",
+  "drawings_import_failed_names": "Không nhập được {names}.",
+  "drawings_import_skipped_images": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} hình ảnh không mang sang được. Bản vẽ sẽ hiện chỗ giữ chỗ.",
+        "countPlural=*": "{count} hình ảnh không mang sang được. Bản vẽ sẽ hiện chỗ giữ chỗ."
+      }
+    }
+  ],
+  "drawings_import_imported": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã nhập {count} bản vẽ",
+        "countPlural=*": "Đã nhập {count} bản vẽ"
+      }
+    }
+  ],
+  "drawings_actions_for": "Thao tác với {name}",
+  "drawings_action_star": "Gắn sao",
+  "drawings_action_unstar": "Bỏ sao",
+  "drawings_action_rename": "Đổi tên",
+  "drawings_action_duplicate": "Nhân bản",
+  "drawings_action_export": "Xuất .excalidraw",
+  "drawings_action_move_to_team": "Chuyển sang Nhóm",
+  "drawings_action_trash": "Chuyển vào thùng rác",
+  "drawings_star_failed": "Gắn sao thất bại",
+  "drawings_unstar_failed": "Bỏ sao thất bại",
+  "drawings_move_failed": "Di chuyển thất bại",
+  "drawings_rename_failed": "Đổi tên thất bại",
+  "drawings_restore_failed": "Không khôi phục được bản vẽ",
+  "drawings_restore_many_failed": "Không khôi phục được các bản vẽ",
+  "drawings_duplicated": "Đã tạo \"{name}\"",
+  "drawings_open": "Mở",
+  "drawings_duplicate_failed": "Không nhân bản được bản vẽ",
+  "drawings_export_failed": "Không xuất được \"{name}\"",
+  "drawings_export_failed_hint": "Thử lại, hoặc mở bản vẽ rồi lưu từ menu của nó.",
+  "drawings_reload_failed": "Không tải được phiên bản mới nhất của bản vẽ này",
+  "drawings_reload_failed_hint": "Thay đổi của bạn không được lưu. Tải lại trang để tiếp tục.",
+  "folder_restore_failed": "Không khôi phục được thư mục",
+  "spaces_moved": "Đã chuyển sang Nhóm",
+  "spaces_moved_many": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã chuyển {count} bản vẽ sang Nhóm",
+        "countPlural=*": "Đã chuyển {count} bản vẽ sang Nhóm"
+      }
+    }
+  ],
+  "spaces_move_failed": "Không chuyển được sang Nhóm",
+  "gallery_cancel": "Hủy",
+  "gallery_sort_last_edited": "Sửa lần cuối",
+  "gallery_sort_date_created": "Ngày tạo",
+  "gallery_sort_name": "Tên",
+  "gallery_sort_label": "Sắp xếp: {order}",
+  "gallery_search_placeholder": "Tìm bản vẽ…",
+  "gallery_search_label": "Tìm bản vẽ",
+  "gallery_filter_label": "Lọc theo thư mục",
+  "gallery_filter_all": "Tất cả",
+  "gallery_filter_unfiled": "Chưa vào thư mục",
+  "gallery_no_matches": "Không có bản vẽ khớp “{query}”",
+  "gallery_folder_empty": "Thư mục này trống",
+  "gallery_folder_empty_create": "Tạo bản vẽ tại đây",
+  "gallery_team_empty": "Chưa có bản vẽ nào trong Nhóm",
+  "gallery_team_empty_create": "Tạo bản vẽ trong Nhóm",
+  "gallery_select": "Chọn {name}",
+  "gallery_former_member": "Cựu thành viên",
+  "gallery_created_by": "Tạo bởi {name}",
+  "gallery_preview_of": "Xem trước {name}",
+  "gallery_no_preview": "Không có xem trước",
+  "gallery_selection_label": "Các bản vẽ đã chọn",
+  "gallery_selection_clear": "Bỏ chọn",
+  "gallery_selection_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã chọn {count}",
+        "countPlural=*": "Đã chọn {count}"
+      }
+    }
+  ],
+  "gallery_selection_select_all": "Chọn tất cả",
+  "gallery_selection_export": "Xuất",
+  "gallery_selection_exporting": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đang xuất {count} bản vẽ",
+        "countPlural=*": "Đang xuất {count} bản vẽ"
+      }
+    }
+  ],
+  "gallery_selection_export_failed": "Không xuất được",
+  "gallery_selection_team_title": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Chuyển {count} bản vẽ sang Nhóm?",
+        "countPlural=*": "Chuyển {count} bản vẽ sang Nhóm?"
+      }
+    }
+  ],
+  "gallery_selection_team_description": "Mọi thành viên đều xem và sửa được chúng. Bạn không thể chuyển chúng về lại Riêng tư.",
+  "gallery_selection_move_to_folder": "Chuyển vào thư mục",
+  "gallery_selection_no_folder": "Không có thư mục",
+  "trash_moved": "Đã chuyển vào thùng rác",
+  "trash_moved_many": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Đã chuyển {count} bản vẽ vào thùng rác",
+        "countPlural=*": "Đã chuyển {count} bản vẽ vào thùng rác"
+      }
+    }
+  ],
+  "trash_undo": "Hoàn tác",
+  "trash_move_failed": "Không chuyển được vào thùng rác",
+  "trash_restored_to_root": "Đã khôi phục về gốc — thư mục của nó không còn tồn tại",
+  "trash_delete_failed": "Không xóa được — không có gì bị xóa",
+  "trash_empty_failed": "Không dọn được thùng rác",
+  "trash_purges_today": "Xóa vĩnh viễn hôm nay",
+  "trash_purges_in": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Xóa vĩnh viễn sau {count} ngày",
+        "countPlural=*": "Xóa vĩnh viễn sau {count} ngày"
+      }
+    }
+  ],
+  "trash_view": "Xem {name}",
+  "trash_restore": "Khôi phục",
+  "trash_restore_named": "Khôi phục {name}",
+  "trash_delete_forever": "Xóa vĩnh viễn",
+  "trash_delete_forever_named": "Xóa vĩnh viễn {name}",
+  "trash_delete_forever_title": "Xóa vĩnh viễn?",
+  "trash_delete_forever_description": "\"{name}\" sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "trash_delete_forever_folder_description": "\"{name}\" và {contents} bên trong sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "trash_deleting": "Đang xóa…",
+  "trash_item_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} mục",
+        "countPlural=*": "{count} mục"
+      }
+    }
+  ],
+  "trash_trashed_by": "Đưa vào thùng rác bởi {name}",
+  "sidebar_new_drawing": "Bản vẽ mới",
+  "sidebar_new_folder": "Thư mục mới",
+  "sidebar_search": "Tìm kiếm",
+  "sidebar_home": "Trang chủ",
+  "sidebar_all_drawings": "Tất cả bản vẽ",
+  "sidebar_trash": "Thùng rác",
+  "sidebar_drawings": "Bản vẽ",
+  "sidebar_starred": "Đã gắn sao",
+  "sidebar_unstar_named": "Bỏ sao {name}",
+  "sidebar_toggle": "Bật/tắt thanh bên",
+  "sidebar_open": "Mở thanh bên",
+  "sidebar_sign_out": "Đăng xuất",
+  "sidebar_star_dismiss": "Đóng",
+  "sidebar_star_title": "Bạn đang thích Rakugaki?",
+  "sidebar_star_body": "Một ngôi sao trên GitHub giúp người khác tìm thấy ứng dụng.",
+  "sidebar_star_link": "Gắn sao trên GitHub",
+  "spaces_private": "Riêng tư",
+  "spaces_team": "Nhóm",
+  "home_recent": "Gần đây",
+  "home_view_all": "Xem tất cả",
+  "home_loading": "Đang tải bản vẽ gần đây",
+  "home_empty_create": "Tạo bản vẽ đầu tiên của bạn",
+  "home_empty_shortcut": "hoặc nhấn {#key}N{/key} bất cứ lúc nào",
+  "home_empty_invite": "Mời nhóm của bạn",
+  "gallery_loading": "Đang tải bản vẽ",
+  "gallery_unfiled_empty": "Không có bản vẽ chưa vào thư mục",
+  "drawings_untitled": "Bản vẽ chưa đặt tên",
+  "drawings_rename_hint": "Bấm để đổi tên scene",
+  "trash_loading": "Đang tải thùng rác",
+  "trash_empty": "Dọn thùng rác",
+  "trash_empty_title": "Dọn thùng rác?",
+  "trash_emptying": "Đang dọn…",
+  "trash_empty_description": "Thao tác này sẽ xóa vĩnh viễn {contents}. Không thể hoàn tác.",
+  "trash_empty_description_private": "Thao tác này sẽ xóa vĩnh viễn {contents} trong thùng rác Riêng tư của bạn. Không thể hoàn tác.",
+  "trash_section_private": "Thùng rác Riêng tư",
+  "trash_section_team": "Thùng rác Nhóm",
+  "trash_empty_state": "Thùng rác trống. Bản vẽ đã xóa ở đây trong 30 ngày trước khi bị gỡ vĩnh viễn.",
+  "trash_empty_state_private": "Thùng rác Riêng tư trống. Bản vẽ đã xóa ở đây trong 30 ngày trước khi bị gỡ vĩnh viễn.",
+  "trash_empty_state_team": "Thùng rác Nhóm trống. Mọi thành viên có thể khôi phục những gì vào đây trong vòng 30 ngày.",
+  "dialog_cancel": "Hủy",
+  "dialog_close": "Đóng",
+  "dialog_type_to_confirm": "Để xác nhận, hãy gõ {#em}{challenge}{/em} bên dưới",
+  "dialog_sidebar_title": "Thanh bên",
+  "dialog_sidebar_description": "Hiển thị thanh bên trên di động.",
+  "rename_drawing_title": "Đổi tên bản vẽ",
+  "rename_folder_title": "Đổi tên thư mục",
+  "rename_drawing_placeholder": "Tên bản vẽ…",
+  "rename_folder_placeholder": "Tên thư mục…",
+  "rename_hint": "{#key}↵{/key} để đổi tên",
+  "create_drawing_title": "Tạo bản vẽ",
+  "create_folder_title": "Tạo thư mục",
+  "create_drawing_placeholder": "Tên bản vẽ…",
+  "create_folder_placeholder": "Tên thư mục…",
+  "create_in_folder": "trong {name}",
+  "create_in_team": "trong Nhóm",
+  "create_in_private": "trong Riêng tư",
+  "create_new_drawing": "Bản vẽ mới",
+  "create_new_folder": "Thư mục mới",
+  "create_hint": "{#key}↵{/key} để tạo",
+  "create_drawing_failed": "Tạo bản vẽ thất bại",
+  "create_folder_failed": "Tạo thư mục thất bại",
+  "move_title": "Chuyển “{name}” sang Nhóm?",
+  "move_description": "Mọi thành viên đều xem và sửa được. Bạn không thể chuyển về lại Riêng tư.",
+  "move_description_contents": "Mọi thành viên đều xem và sửa được. Bạn không thể chuyển về lại Riêng tư. Thao tác này cũng chuyển {contents} bên trong.",
+  "move_confirm": "Chuyển sang Nhóm",
+  "share_title": "Chia sẻ bản vẽ",
+  "share_audience_members_label": "Thành viên của phiên bản này",
+  "share_audience_members_hint": "Khách phải đăng nhập trước khi mở.",
+  "share_audience_anyone_label": "Bất kỳ ai có liên kết",
+  "share_audience_anyone_hint": "Không cần tài khoản — khách chọn tên hiển thị.",
+  "share_copy": "Sao chép",
+  "share_copied": "Đã sao chép",
+  "share_members_have_access": "Thành viên đã có quyền truy cập",
+  "share_members_find_in_team": "Họ tìm thấy trong Nhóm.",
+  "share_copy_member_link": "Sao chép liên kết thành viên",
+  "share_description_team_shared": "Ai có liên kết này đều chỉnh sửa được theo thời gian thực. Không cần tài khoản.",
+  "share_description_team": "Tạo liên kết khách để người ngoài phiên bản này cùng chỉnh sửa bản vẽ với bạn theo thời gian thực.",
+  "share_description_shared": "Mọi người có liên kết này đều chỉnh sửa được theo thời gian thực.",
+  "share_description_team_shared_view": "Ai có liên kết này đều theo dõi được theo thời gian thực. Không cần tài khoản.",
+  "share_description_shared_view": "Mọi người có liên kết này đều theo dõi được theo thời gian thực.",
+  "share_description": "Tạo liên kết để người khác cùng chỉnh sửa bản vẽ với bạn theo thời gian thực.",
+  "share_description_team_view": "Tạo liên kết khách để người ngoài phiên bản này theo dõi bản vẽ theo thời gian thực.",
+  "share_description_view": "Tạo liên kết để người khác theo dõi bản vẽ theo thời gian thực.",
+  "share_creating": "Đang tạo…",
+  "share_create_guest_link": "Tạo liên kết khách",
+  "share_create_link": "Tạo liên kết chia sẻ",
+  "share_stopping": "Đang dừng…",
+  "share_stop": "Dừng chia sẻ",
+  "share_regenerating": "Đang tạo lại…",
+  "share_regenerate": "Tạo lại liên kết",
+  "share_create_failed": "Tạo liên kết chia sẻ thất bại",
+  "share_stopped": "Đã dừng chia sẻ",
+  "share_stopped_team": "Liên kết đã hết hiệu lực. Khách không còn mở được nữa.",
+  "share_stopped_private": "Liên kết đã hết hiệu lực và bản vẽ trở lại riêng tư.",
+  "share_stop_failed": "Dừng chia sẻ thất bại",
+  "share_regenerated": "Đã tạo lại liên kết",
+  "share_regenerated_description": "Liên kết cũ không còn hoạt động.",
+  "share_regenerate_failed": "Tạo lại liên kết thất bại",
+  "share_audience_failed": "Không đổi được đối tượng mở liên kết",
+  "share_permission_label": "Người có liên kết",
+  "share_permission_edit": "Được chỉnh sửa",
+  "share_permission_view": "Được xem",
+  "share_permission_failed": "Không đổi được quyền của liên kết",
+  "copy_failed": "Không sao chép được — hãy chọn văn bản và sao chép thủ công",
+  "palette_title": "Bảng lệnh",
+  "palette_results": "Kết quả bảng lệnh",
+  "palette_search": "Tìm kiếm…",
+  "palette_search_folders": "Tìm thư mục…",
+  "palette_no_results": "Không có kết quả",
+  "palette_section_move": "Chuyển vào thư mục",
+  "palette_section_drawings": "Bản vẽ",
+  "palette_section_goto": "Đi tới",
+  "palette_section_actions": "Thao tác",
+  "palette_home": "Trang chủ",
+  "palette_all_drawings": "Tất cả bản vẽ",
+  "palette_trash": "Thùng rác",
+  "palette_settings": "Cài đặt",
+  "palette_new_drawing": "Bản vẽ mới",
+  "palette_new_folder": "Thư mục mới",
+  "palette_sign_out": "Đăng xuất",
+  "palette_no_folder": "Không có thư mục",
+  "palette_hint_navigate": "{#key}↑↓{/key} điều hướng",
+  "palette_hint_open": "{#key}↵{/key} mở",
+  "palette_hint_back": "{#key}⌫{/key} quay lại",
+  "palette_hint_close": "{#key}esc{/key} đóng",
+  "palette_drawing_section": "Bản vẽ này",
+  "palette_drawing_rename": "Đổi tên",
+  "palette_drawing_star": "Gắn sao",
+  "palette_drawing_unstar": "Bỏ sao",
+  "palette_drawing_duplicate": "Nhân bản",
+  "palette_drawing_move_folder": "Chuyển vào thư mục…",
+  "palette_drawing_trash": "Chuyển vào thùng rác",
+  "palette_folder_section": "Thư mục này",
+  "palette_folder_new_drawing": "Bản vẽ mới trong thư mục này",
+  "palette_folder_rename": "Đổi tên thư mục",
+  "palette_folder_trash": "Chuyển thư mục vào thùng rác",
+  "tour_spaces_title": "Riêng tư và Nhóm",
+  "tour_spaces_body": "Bản vẽ Riêng tư chỉ thuộc về bạn. Bản vẽ Nhóm được chia sẻ với mọi thành viên, và chỉnh sửa hiện theo thời gian thực.",
+  "tour_search_title": "Tìm bất cứ thứ gì",
+  "tour_search_body": "Tìm theo tên bản vẽ và chữ bên trong, hoặc chạy lệnh. Nhấn {palette} từ bất kỳ đâu.",
+  "tour_new_drawing_title": "Tạo bản vẽ",
+  "tour_new_drawing_body": "Bắt đầu tại đây, hoặc nhấn N từ bất kỳ đâu. Mẹo cuối nằm bên trong bản vẽ.",
+  "tour_new_drawing_try": "Tạo bản vẽ",
+  "tour_share_title": "Vẽ cùng nhau",
+  "tour_share_body": "Chia sẻ gửi liên kết để cùng vẽ theo thời gian thực. Thành viên phiên bản này có thể tham gia, và khách cũng được nếu bạn cho phép.",
+  "tour_progress": "{step} / {total}",
+  "tour_skip": "Bỏ qua hướng dẫn",
+  "tour_next": "Tiếp",
+  "tour_done": "Xong",
+  "welcome_title": "Chào mừng đến với Rakugaki",
+  "welcome_lead": "Rakugaki là bảng trắng dùng chung cho nhóm của bạn — xây trên Excalidraw, có không gian riêng tư và nhóm, bình luận, cùng trợ lý gắn với bảng của bạn.",
+  "welcome_bullet_spaces": "Bản vẽ Riêng tư chỉ thuộc về bạn; bản vẽ Nhóm cập nhật theo thời gian thực cho mọi thành viên.",
+  "welcome_bullet_comments": "Để lại bình luận trên canvas và @mention đồng đội.",
+  "welcome_bullet_assistants": "Trợ lý tùy chọn (Grok Build, Muse) có thể hỗ trợ khi bạn bật chúng.",
+  "welcome_bullet_handwriting": "Phông chữ viết tay gồm cả ký tự tiếng Việt.",
+  "welcome_bullet_import": "Nhập tệp .excalidraw hoặc .png từ thanh bên.",
+  "welcome_cta": "Đã hiểu",
+  "whats_new_title": "Có gì mới",
+  "whats_new_date": "Phát hành {date}",
+  "whats_new_dont_remind": "Không nhắc tôi về bản cập nhật này",
+  "whats_new_cta": "Đã hiểu",
+  "drawing_room_full_title": "Bản vẽ này hiện có quá nhiều người",
+  "drawing_room_full_description": "Thay đổi của bạn không được lưu. Tải lại trang để thử tham gia lại.",
+  "drawing_room_refused_title": "Chỉnh sửa trực tiếp đã dừng",
+  "drawing_room_refused_description": "Thay đổi của bạn không được lưu. Tải lại trang để thử lại.",
+  "drawing_scene_unreadable_title": "Không thể mở bản vẽ này để chỉnh sửa trực tiếp",
+  "drawing_scene_unreadable_team": "Dữ liệu đã lưu bị hỏng, nên thay đổi của bạn không được lưu.",
+  "drawing_scene_unreadable_shared": "Dữ liệu đã lưu bị hỏng, nên thay đổi của bạn không được lưu. Dừng chia sẻ để tự chỉnh sửa.",
+  "drawing_corrupt_title": "Không đọc được dữ liệu đã lưu của bản vẽ này",
+  "drawing_corrupt_description": "Nó mở thành canvas trống. Tự động lưu đã tạm dừng để không ghi đè dữ liệu đã lưu.",
+  "drawing_corrupt_edit_anyway": "Vẫn chỉnh sửa",
+  "drawing_save_failed": "Lưu bản vẽ thất bại",
+  "drawing_share": "Chia sẻ",
+  "drawing_menu_drawings": "Bản vẽ",
+  "drawing_menu_move_to_team": "Chuyển sang Nhóm",
+  "drawing_menu_excalidraw_links": "Liên kết Excalidraw",
+  "drawing_saving": "Đang lưu...",
+  "drawing_saved": "Đã lưu",
+  "drawing_loading": "Đang tải bản vẽ",
+  "drawing_not_found": "Không tìm thấy bản vẽ",
+  "drawing_palette_title": "Bản vẽ này",
+  "drawing_trashed_purge_today": "Bản vẽ này sẽ bị xóa vĩnh viễn hôm nay.",
+  "drawing_trashed_purge_in": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Bản vẽ này sẽ bị xóa vĩnh viễn sau {count} ngày.",
+        "countPlural=*": "Bản vẽ này sẽ bị xóa vĩnh viễn sau {count} ngày."
+      }
+    }
+  ],
+  "drawing_trashed_by": "Được {name} chuyển vào thùng rác",
+  "drawing_trashed_restore": "Khôi phục",
+  "drawing_trashed_delete_forever": "Xóa vĩnh viễn",
+  "drawing_trashed_delete_title": "Xóa vĩnh viễn?",
+  "drawing_trashed_delete_description": "\"{name}\" sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "drawing_trashed_delete_folder_contents": "Bản vẽ này bị đưa vào thùng rác cùng thư mục. \"{folder}\" và {contents} bên trong sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "drawing_trashed_delete_folder": "Bản vẽ này bị đưa vào thùng rác cùng thư mục; thư mục và mọi thứ bên trong sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "drawing_trashed_deleting": "Đang xóa…",
+  "drawing_edit_not_open": "Đề xuất này không còn mở",
+  "drawing_edit_nothing_changed": "Không có gì thay đổi.",
+  "drawing_edit_stale": "Bản vẽ đã đổi trước khi bạn áp dụng",
+  "drawing_edit_stale_description": "Không có gì thay đổi. Hãy nhờ client AI thử lại.",
+  "drawing_edit_discard": "Bỏ",
+  "drawing_edit_applying": "Đang áp dụng…",
+  "drawing_edit_apply": "Áp dụng",
+  "drawing_edit_title": "{client} đề xuất thay đổi",
+  "drawing_edit_label": "Thay đổi đề xuất",
+  "drawing_edit_view_larger_label": "Xem thay đổi lớn hơn",
+  "drawing_edit_view_larger": "Xem lớn hơn",
+  "drawing_edit_hint": "Chưa có gì đổi cho đến khi bạn áp dụng, và bạn có thể hoàn tác.",
+  "drawing_edit_legend_new": "Mới",
+  "drawing_edit_legend_changed": "Đã đổi",
+  "drawing_edit_legend_removed": "Đã xóa",
+  "collab_live_count": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} người đang trong bản vẽ này",
+        "countPlural=*": "{count} người đang trong bản vẽ này"
+      }
+    }
+  ],
+  "collab_live_named": "{name} đang trong bản vẽ này",
+  "collab_others_here": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Còn {count} người khác ở đây",
+        "countPlural=*": "Còn {count} người khác ở đây"
+      }
+    }
+  ],
+  "collab_follow": "Theo dõi {name}",
+  "collab_stop_following": "Dừng theo dõi {name}",
+  "collab_following": "Đang theo dõi {name} — bấm để dừng",
+  "collab_reconnecting": "Đang kết nối lại…",
+  "collab_image_cap_title": "Bản vẽ này không chứa thêm hình ảnh nữa",
+  "collab_image_cap_description": "Một bản vẽ lưu tối đa {size} MB hình ảnh. Hãy gỡ bớt để thêm mới. Khi đang chia sẻ, hình đã gỡ có thể mất tới một ngày mới giải phóng dung lượng.",
+  "collab_image_too_large_title": "Hình ảnh này quá lớn để lưu",
+  "collab_image_too_large_description": "Hình ảnh tối đa {size} MB được lưu cùng bản vẽ.",
+  "collab_image_rate_limited_title": "Quá nhiều hình ảnh cùng lúc",
+  "collab_image_rate_limited_description": "Đợi một phút rồi thêm hình lại.",
+  "collab_image_invalid_title": "Không lưu được hình ảnh này",
+  "collab_image_invalid_description": "Loại tệp hoặc dữ liệu của nó không được hỗ trợ.",
+  "collab_image_upload_failed_title": "Không lưu được hình ảnh này",
+  "collab_image_upload_failed_description": "Kiểm tra kết nối rồi thêm hình lại.",
+  "library_save_failed": "Không lưu được thay đổi thư viện",
+  "library_error_rate_limited": "Quá nhiều thay đổi thư viện. Thử lại sau một phút.",
+  "library_error_item_too_large": "Mục này quá lớn cho thư viện nhóm. Mỗi mục tối đa {max} MB.",
+  "library_error_full": "Thư viện nhóm đã đầy ({max} MB). Hãy gỡ bớt mục để thêm mới.",
+  "comments_title": "Bình luận",
+  "comments_button_unread": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Bình luận, {count} chưa đọc",
+        "countPlural=*": "Bình luận, {count} chưa đọc"
+      }
+    }
+  ],
+  "comments_button_open": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Bình luận, {count} đang mở",
+        "countPlural=*": "Bình luận, {count} đang mở"
+      }
+    }
+  ],
+  "comments_cancel": "Hủy",
+  "comments_former_member": "Cựu thành viên",
+  "comments_author_via": "{name} qua {client}",
+  "comments_edited": "đã sửa",
+  "comments_actions": "Thao tác bình luận",
+  "comments_edit": "Sửa",
+  "comments_delete": "Xóa",
+  "comments_save": "Lưu",
+  "comments_delete_comment": "Xóa bình luận",
+  "comments_delete_description": "Bình luận này bị xóa với mọi người. Bạn không thể hoàn tác.",
+  "comments_deleting": "Đang xóa…",
+  "comments_resolved_by": "Được {name} đánh dấu xong, {ago}",
+  "comments_shape_deleted": "Hình đã bị xóa",
+  "comments_thread_label": "Bình luận",
+  "comments_reopen_thread": "Mở lại chủ đề",
+  "comments_resolve_thread": "Đánh dấu xong chủ đề",
+  "comments_reopen": "Mở lại",
+  "comments_resolve": "Đánh dấu xong",
+  "comments_close_thread": "Đóng chủ đề",
+  "comments_reopen_to_reply": "Mở lại để trả lời",
+  "comments_reply": "Trả lời",
+  "comments_placing_hint": "Bấm một vị trí hoặc một hình để bình luận. Esc để hủy.",
+  "comments_add_placeholder": "Thêm bình luận — gõ @ để nhắc tên",
+  "comments_submit": "Bình luận",
+  "comments_pin_label": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Bình luận của {name}, {count} bình luận",
+        "countPlural=*": "Bình luận của {name}, {count} bình luận"
+      }
+    }
+  ],
+  "comments_pin_resolved": "đã xong",
+  "comments_pin_unread": "chưa đọc",
+  "comments_close_panel": "Đóng bình luận",
+  "comments_add": "Thêm bình luận",
+  "comments_show_resolved": "Hiện đã xong",
+  "comments_empty_readonly": "Không có bình luận.",
+  "comments_empty": "Chưa có bình luận. Thêm một bình luận để chỉ vào vị trí hoặc hình.",
+  "comments_unread": "Chưa đọc",
+  "comments_replies": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} phản hồi",
+        "countPlural=*": "{count} phản hồi"
+      }
+    }
+  ],
+  "comments_resolved": "Đã xong",
+  "comments_save_failed": "Bình luận của bạn chưa được lưu",
+  "comments_error_empty": "Hãy viết bình luận trước.",
+  "comments_error_too_long": "Bình luận tối đa {max} ký tự.",
+  "comments_error_resolved": "Mở lại chủ đề này để trả lời.",
+  "comments_error_no_drawing": "Bản vẽ này không còn khả dụng.",
+  "comments_error_no_comment": "Bình luận này không còn khả dụng.",
+  "app_tagline": "KONA Rakugaki — bảng trắng nhóm cho KONA Consulting.",
+  "app_error_title": "Đã xảy ra lỗi",
+  "app_error_hint": "Hãy thử tải lại trang",
+  "app_not_found_title": "Không tìm thấy trang",
+  "app_not_found_hint": "Trang bạn đang tìm không tồn tại",
+  "auth_email_label": "Email",
+  "auth_password_label": "Mật khẩu",
+  "auth_new_password_label": "Mật khẩu mới",
+  "auth_confirm_password_label": "Xác nhận mật khẩu",
+  "auth_email_invalid": "Nhập một email hợp lệ",
+  "auth_password_too_short": "Phải có ít nhất 8 ký tự",
+  "auth_passwords_mismatch": "Mật khẩu không khớp",
+  "auth_sign_in": "Đăng nhập",
+  "auth_signing_in": "Đang đăng nhập...",
+  "auth_sso_continue": "Tiếp tục với {provider}",
+  "auth_sso_redirecting": "Đang chuyển hướng...",
+  "auth_sso_failed": "Không bắt đầu được đăng nhập",
+  "auth_or": "hoặc",
+  "auth_login_title": "Chào mừng trở lại",
+  "auth_login_subtitle": "Đăng nhập vào tài khoản KONA Rakugaki của bạn",
+  "auth_login_sso_no_account": "Không có tài khoản cho email này. Hãy nhờ quản trị viên gửi lời mời.",
+  "auth_login_sso_not_linked": "Đã có tài khoản với email này. Hãy đăng nhập bằng mật khẩu.",
+  "auth_login_failed": "Đăng nhập thất bại. Thử lại.",
+  "auth_login_new_sso": "Mới đến? Tiếp tục bằng tài khoản {domains}, hoặc xin lời mời.",
+  "auth_login_invite_only": "Phiên bản này chỉ đăng ký qua lời mời",
+  "auth_login_forgot": "Quên mật khẩu? Nhờ quản trị viên đặt lại.",
+  "auth_setup_title": "Thiết lập phiên bản của bạn",
+  "auth_setup_subtitle": "Tạo tài khoản quản trị viên cho KONA Rakugaki",
+  "auth_setup_submit": "Tạo quản trị viên & bắt đầu",
+  "auth_setup_submitting": "Đang tạo...",
+  "auth_setup_failed": "Thiết lập thất bại",
+  "auth_go_to_sign_in": "Đến trang đăng nhập",
+  "auth_invite_dead_title": "Liên kết mời này không còn hiệu lực",
+  "auth_invite_dead_subtitle": "Liên kết mời đã hết hạn hoặc đã được dùng. Hãy nhờ người mời bạn gửi liên kết mới.",
+  "auth_invite_title_named": "{name} đã mời bạn",
+  "auth_invite_title": "Bạn được mời",
+  "auth_invite_subtitle": "Tạo tài khoản của bạn",
+  "auth_invite_submit": "Tạo tài khoản",
+  "auth_invite_submitting": "Đang tạo tài khoản...",
+  "auth_invite_failed": "Đăng ký thất bại",
+  "auth_reset_dead_title": "Liên kết đặt lại này không còn hiệu lực",
+  "auth_reset_dead_subtitle": "Liên kết đặt lại đã hết hạn hoặc đã được dùng. Hãy nhờ quản trị viên tạo liên kết mới.",
+  "auth_reset_title": "Đặt mật khẩu mới",
+  "auth_reset_subtitle": "cho {email}",
+  "auth_reset_submit": "Đặt mật khẩu",
+  "auth_reset_submitting": "Đang đặt mật khẩu...",
+  "auth_reset_failed": "Đặt lại mật khẩu thất bại",
+  "auth_error_wrong_credentials": "Email hoặc mật khẩu không đúng",
+  "auth_error_user_exists": "Đã có tài khoản với email này. Hãy dùng email khác.",
+  "auth_error_password_too_short": "Mật khẩu quá ngắn. Dùng ít nhất 8 ký tự.",
+  "auth_error_password_too_long": "Mật khẩu quá dài. Dùng tối đa 128 ký tự.",
+  "auth_error_no_password": "Tài khoản này chưa có mật khẩu. Nhờ quản trị viên gửi liên kết đặt lại để đặt một mật khẩu.",
+  "auth_error_session_expired": "Phiên của bạn đã hết hạn. Đăng nhập lại rồi thử lại.",
+  "auth_error_invalid_token": "Liên kết này không hợp lệ hoặc đã hết hạn.",
+  "auth_error_rate_limited": "Quá nhiều lần thử. Thử lại sau một phút.",
+  "auth_invite_error_invalid_link": "Liên kết mời không hợp lệ hoặc đã hết hạn",
+  "auth_reset_error_invalid_link": "Liên kết đặt lại không hợp lệ hoặc đã hết hạn",
+  "oauth_page_title": "Kết nối ứng dụng",
+  "oauth_invalid_title": "Không kết nối được ứng dụng này",
+  "oauth_unknown_client": "Ứng dụng này chưa được đăng ký với KONA Rakugaki. Hãy thêm lại.",
+  "oauth_unknown_redirect": "Ứng dụng này yêu cầu quay về địa chỉ mà nó chưa đăng ký.",
+  "oauth_go_home": "Về Rakugaki",
+  "oauth_title": "Kết nối {client}",
+  "oauth_subtitle": "với tài khoản KONA Rakugaki của bạn",
+  "oauth_signed_in_as": "Đã đăng nhập với tư cách",
+  "oauth_can_intro": "{client} sẽ hành động thay bạn. Nó có thể:",
+  "oauth_can_see": "Xem các bản vẽ và thư mục mà bạn thấy",
+  "oauth_can_create": "Tạo bản vẽ và thư mục mới",
+  "oauth_can_propose": "Đề xuất thay đổi bản vẽ, để bạn áp dụng hoặc bỏ",
+  "oauth_can_move": "Di chuyển bản vẽ giữa các thư mục",
+  "oauth_can_trash": "Chuyển bản vẽ và thư mục vào thùng rác",
+  "oauth_cannot": "Nó không thể thay đổi bản vẽ nếu bạn chưa Áp dụng, cũng không xóa vĩnh viễn bất kỳ thứ gì",
+  "oauth_cancel": "Hủy",
+  "oauth_allow": "Cho phép",
+  "oauth_allowing": "Đang cho phép…",
+  "oauth_connect_failed": "Không kết nối được",
+  "oauth_return_note": "Sau đó bạn quay lại {#em}{host}{/em}. Ngắt kết nối bất cứ lúc nào trong Cài đặt, mục MCP.",
+  "oauth_returning_title": "Đang quay lại ứng dụng",
+  "oauth_returning_subtitle": "Chờ một chút",
+  "guest_loading": "Đang tải bản vẽ",
+  "guest_go_home": "Về Rakugaki",
+  "guest_try_again": "Thử lại",
+  "guest_dead_title": "Liên kết này không còn hiệu lực",
+  "guest_dead_subtitle": "Có thể chủ bản vẽ đã tắt hoặc thay thế liên kết.",
+  "guest_damaged_title": "Không mở được bản vẽ này",
+  "guest_damaged_subtitle": "Dữ liệu đã lưu bị hỏng nên không chỉnh sửa trực tiếp được. Hãy báo cho chủ bản vẽ.",
+  "guest_full_title": "Bản vẽ này đã đầy",
+  "guest_full_subtitle": "Hiện có quá nhiều người đang chỉnh sửa. Thử lại sau vài phút.",
+  "guest_throttled_title": "Quá nhiều lần thử",
+  "guest_throttled_subtitle": "Mạng này vừa mở rất nhiều liên kết. Thử lại sau một phút.",
+  "guest_made_with": "Tạo bằng KONA Rakugaki",
+  "guest_sign_in": "Đăng nhập",
+  "guest_your_name": "Tên của bạn",
+  "guest_shared": "Đã chia sẻ",
+  "guest_excalidraw_links": "Liên kết Excalidraw",
+  "guest_gate_title": "Đăng nhập để mở bản vẽ này",
+  "guest_gate_subtitle": "“{name}” được chia sẻ với thành viên của phiên bản này",
+  "guest_gate_return": "Bạn sẽ quay lại bản vẽ ngay sau khi đăng nhập.",
+  "offline_title": "Bản vẽ ngoại tuyến",
+  "offline_back": "Quay lại Rakugaki",
+  "offline_opening": "Đang mở bản vẽ ngoại tuyến…",
+  "offline_needs_https": "Bản vẽ ngoại tuyến cần HTTPS hoặc localhost.",
+  "offline_turned_off": "Bản vẽ ngoại tuyến đang tắt trên trình duyệt này. Bật trong Cài đặt.",
+  "offline_storage_unavailable": "Bộ nhớ của trình duyệt này không khả dụng.",
+  "offline_sign_in_first": "Đăng nhập và mở Rakugaki trên trình duyệt này để dùng bản vẽ ngoại tuyến.",
+  "offline_new_name": "Tên bản vẽ mới",
+  "offline_create": "Tạo bản vẽ",
+  "offline_create_failed": "Không tạo được bản vẽ trên thiết bị này",
+  "offline_list_label": "Bản vẽ trên thiết bị này",
+  "offline_pick": "Mở bản vẽ đã lưu trên thiết bị này, hoặc tạo mới.",
+  "offline_reading_list": "Đang đọc bản vẽ trên thiết bị này…",
+  "offline_reading_drawing": "Đang đọc bản vẽ này trên thiết bị…",
+  "offline_not_here": "Bản vẽ này không có trên thiết bị này.",
+  "offline_status_corrupt": "Không mở được bản vẽ này",
+  "offline_status_write_failed": "Không lưu được trên thiết bị này",
+  "offline_status_waiting": "Đã lưu trên thiết bị này · đang chờ đồng bộ",
+  "offline_status_synced": "Đã đồng bộ",
+  "offline_switch_failed_title": "Không lưu được bản vẽ này trên thiết bị",
+  "offline_switch_failed_description": "Chỉnh sửa mới nhất của bạn chỉ còn trong tab này.",
+  "offline_switch_anyway": "Vẫn chuyển",
+  "offline_copied_title": "“{name}” đã thay đổi ở nơi khác",
+  "offline_copied_description": "Chỉnh sửa ngoại tuyến của bạn được lưu thành “{copyName}”.",
+  "offline_copy_label": "bản sao ngoại tuyến",
+  "offline_images_refused_title": "Một số hình trong “{name}” chưa được lưu",
+  "offline_images_refused_description": "Chúng quá lớn để lưu cùng bản vẽ.",
+  "settings_offline_title": "Bản vẽ ngoại tuyến (beta)",
+  "settings_offline_label": "Giữ bản vẽ riêng tư trên thiết bị này",
+  "settings_offline_hint": "Mở và chỉnh sửa khi không tới được phiên bản này. Chỉnh sửa sẽ đồng bộ khi bạn trực tuyến lại. Chỉ áp dụng cho trình duyệt này.",
+  "settings_offline_turn_on": "Bật",
+  "settings_offline_turn_off": "Tắt",
+  "settings_offline_pending": "Một số chỉnh sửa trên thiết bị này chưa được đồng bộ. Kết nối tới phiên bản này rồi thử lại.",
+  "settings_offline_open": "Một bản vẽ đang mở ở tab khác. Đóng nó rồi thử lại.",
+  "settings_offline_failed": "Không đổi được cài đặt bản vẽ ngoại tuyến",
+  "sidebar_import_excalidraw": "Nhập Excalidraw",
+  "sidebar_space_tip": "Bản vẽ riêng chỉ bạn thấy. Bản vẽ nhóm được chia sẻ với mọi người trong không gian này.",
+  "sidebar_invite_teammate": "Mời đồng nghiệp",
+  "settings_import_plus_summary": "Nâng cao — khóa API",
+  "share_create_hint": "Riêng tư vẫn thuộc về bạn cho đến khi bạn chia sẻ. Nhóm hiện với mọi thành viên. Liên kết chia sẻ giúp bạn cho người cụ thể vào mà không cần chuyển bản vẽ sang Nhóm.",
+  "comments_error_bad_mention": "Một trong những người đó không xem được bản vẽ này.",
+  "notifications_title": "Thông báo",
+  "notifications_empty": "Chưa có thông báo.",
+  "notifications_mark_all_read": "Đánh dấu tất cả đã đọc",
+  "notifications_mention_title": "{name} đã nhắc bạn trên {drawing}",
+  "settings_assistants_cursor_tagline": "IDE và tác nhân",
+  "settings_assistants_muse_name": "Muse AI",
+  "settings_assistants_muse_tagline": "Muse AI",
+  "settings_assistants_cursor_step_1": "Trong Grok Build (Cursor), mở Cài đặt → MCP.",
+  "settings_assistants_cursor_step_2": "Thêm máy chủ Streamable HTTP và dán URL bên dưới. Ưu tiên OAuth nếu có; không thì dùng mã truy cập.",
+  "settings_assistants_cursor_step_3": "Khi Rakugaki mở, bấm Cho phép (OAuth) hoặc dán mã vào Grok Build.",
+  "settings_assistants_muse_step_1": "Trong Muse AI, mở cài đặt trình kết nối.",
+  "settings_assistants_muse_step_2": "Thêm máy chủ Streamable HTTP với URL bên dưới.",
+  "settings_assistants_muse_step_3": "Đăng nhập OAuth nếu được đề xuất, hoặc tạo mã truy cập và dán vào Muse.",
+  "settings_assistants_cursor_name": "Grok Build",
+  "sidebar_language": "Ngôn ngữ",
+  "template_blank": "Bảng trống",
+  "template_workshop": "Chương trình workshop",
+  "template_architecture": "Phác thảo hệ thống",
+  "template_meeting": "Ghi chú họp",
+  "template_pitch": "Khung storyboard pitch",
+  "template_retro": "Retrospective sprint",
+  "template_user_journey": "Hành trình người dùng",
+  "template_picker_label": "Bắt đầu từ",
+  "export_excalidraw": "Tải .excalidraw",
+  "export_png": "Tải PNG",
+  "share_quick_hint": "Sao chép liên kết, rồi chọn ai mở được và có được sửa không.",
+  "search_boards_hint": "Tìm..."
+}

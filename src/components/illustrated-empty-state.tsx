@@ -2,8 +2,10 @@ import { ParaglideMessage } from "@inlang/paraglide-js-react"
 import { Link } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
 import { AuthIllustration } from "@/components/auth-illustration"
+import { ImportExcalidrawButton } from "@/components/import-excalidraw-button"
 import { KEYCAP_CLASS } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
+import type { Space } from "@/db/schema"
 import { INVITES_ROUTE } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { m } from "@/paraglide/messages"
@@ -27,9 +29,11 @@ const CASCADE =
 export function IllustratedEmptyState({
   isAdmin,
   onCreate,
+  space = "private",
 }: {
   isAdmin: boolean
   onCreate: () => void
+  space?: Space
 }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-1.5 py-16 text-center">
@@ -69,6 +73,11 @@ export function IllustratedEmptyState({
           markup={{ key: ({ children }) => <Kbd>{children}</Kbd> }}
         />
       </p>
+      <div
+        className={cn(CASCADE, "[--tw-animation-delay:125ms]", "mt-1")}
+      >
+        <ImportExcalidrawButton space={space} variant="link" />
+      </div>
       {isAdmin && (
         <Link
           to={INVITES_ROUTE}

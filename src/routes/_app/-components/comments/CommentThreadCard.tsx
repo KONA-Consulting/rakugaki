@@ -25,6 +25,7 @@ import {
   useReply,
   useResolve,
 } from "@/features/comments/mutations"
+import { mentionSegments } from "@/features/comments/mentions"
 import type { CommentThread } from "@/features/comments/queries"
 import { formatAgo } from "@/lib/relative-time"
 import { m } from "@/paraglide/messages"
@@ -54,25 +55,37 @@ export function PersonAvatar({ person }: { person: Person | null }) {
 
 const URL_PATTERN = /(https?:\/\/[^\s<>"]+)/g
 
-/** Plain text, with web addresses as links. */
+/** Plain text, with @mentions highlighted and web addresses as links. */
 export function CommentText({ body }: { body: string }) {
   return (
     <p className="whitespace-pre-wrap break-words text-sm">
-      {body.split(URL_PATTERN).map((part, index) =>
-        index % 2 === 1 ? (
-          <a
-            key={index}
-            href={part}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-iris-strong underline underline-offset-2"
-          >
-            {part}
-          </a>
-        ) : (
-          part
-        ),
-      )}
+      {mentionSegments(body).map((segment, index) => {
+        if (segment.type === "mention") {
+          return (
+            <span
+              key={index}
+              className="rounded bg-iris-muted px-1 py-0.5 font-medium text-iris-strong"
+            >
+              @{segment.display}
+            </span>
+          )
+        }
+        return segment.value.split(URL_PATTERN).map((part, partIndex) =>
+          partIndex % 2 === 1 ? (
+            <a
+              key={`${index}-${partIndex}`}
+              href={part}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-iris-strong underline underline-offset-2"
+            >
+              {part}
+            </a>
+          ) : (
+            <span key={`${index}-${partIndex}`}>{part}</span>
+          ),
+        )
+      })}
     </p>
   )
 }
@@ -141,6 +154,7 @@ function CommentRow({
         </div>
         {editing ? (
           <CommentComposer
+            drawingId={drawingId}
             initialBody={comment.body}
             submitLabel={m.comments_save()}
             pending={edit.isPending}
@@ -274,6 +288,7 @@ export function CommentThreadCard({
           ) : (
             <CommentComposer
               key={replies}
+              drawingId={drawingId}
               placeholder={m.comments_reply()}
               submitLabel={m.comments_reply()}
               pending={reply.isPending}

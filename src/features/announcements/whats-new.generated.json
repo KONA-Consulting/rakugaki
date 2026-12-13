@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-12",
+  "title": "What’s new",
+  "date": "2026-12-12",
+  "bullets": [
+    "Welcome dialog on first login (before the spotlight tour) and a **What’s new** dialog driven by this CHANGELOG",
+    "Full **Tiếng Việt** UI locale — Settings → Appearance → Language",
+    "Language switcher next to your name in the sidebar footer (one tap, no Settings detour)",
+    "Starter templates when creating a board (workshop, system sketch, meeting, pitch, retro, journey)",
+    "One-click **Download.excalidraw** and **Download PNG** from the board menu"
+  ]
+}

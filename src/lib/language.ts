@@ -17,6 +17,7 @@ export const LANGUAGES = {
   "es-ES": "Español",
   "pl-PL": "Polski",
   "zh-CN": "简体中文",
+  "vi-VN": "Tiếng Việt",
 } as const satisfies Record<Locale, string>
 
 // A cookie, so the server can render in the language. Written only when the

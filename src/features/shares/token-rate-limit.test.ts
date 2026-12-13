@@ -50,7 +50,7 @@ test("the budget refills the next minute", () => {
 // built server, so a second evaluation of this module must adopt the limiter
 // the first one pinned — otherwise each surface quietly gets its own budget.
 test("a second evaluation of the module adopts the limiter already in the process", async () => {
-  const key = Symbol.for("excaliself.share-token-rate-limit")
+  const key = Symbol.for("rakugaki.share-token-rate-limit")
   const host = globalThis as typeof globalThis & { [key]?: RateLimiter }
   const pinned = host[key]
   const stub: RateLimiter = {

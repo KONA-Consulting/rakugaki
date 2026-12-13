@@ -6,7 +6,11 @@ import { createMiddleware, createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
 import { db } from "@/db"
 import { listUpdates } from "@/features/list-updates/hub"
-import { COMMENTS_CHANGED } from "@/features/list-updates/protocol"
+import {
+  COMMENTS_CHANGED,
+  NOTIFICATIONS_CHANGED,
+} from "@/features/list-updates/protocol"
+import { deliverMentionEmails } from "@/features/notifications/email"
 import { authMiddleware } from "@/middleware/auth"
 import { m } from "@/paraglide/messages"
 import { MAX_COMMENT_LENGTH } from "./limits"
@@ -16,10 +20,17 @@ import {
   createThread,
   deleteComment,
   editComment,
+  listMentionCandidates,
   listThreads,
   markRead,
   setResolved,
 } from "./store"
+
+async function afterMentions(notificationIds: string[]) {
+  if (notificationIds.length === 0) return
+  listUpdates.notify(NOTIFICATIONS_CHANGED)
+  await deliverMentionEmails(db, notificationIds)
+}
 
 const coordinate = z.number().finite()
 const fraction = z.number().finite().min(0).max(1)
@@ -39,6 +50,7 @@ const REFUSALS = {
   resolved: m.comments_error_resolved,
   "no-drawing": m.comments_error_no_drawing,
   "no-comment": m.comments_error_no_comment,
+  "bad-mention": m.comments_error_bad_mention,
 } satisfies Record<CommentRefused["reason"], () => string>
 
 /** The store's refusals, in the member's language. The UI shows the message. */
@@ -62,12 +74,24 @@ export const getCommentThreads = createServerFn({ method: "GET" })
     listThreads(db, context.session.user.id, drawingId),
   )
 
+export const getMentionCandidates = createServerFn({ method: "GET" })
+  .middleware([authMiddleware, refusalsMiddleware])
+  .validator(z.string())
+  .handler(({ data: drawingId, context }) =>
+    listMentionCandidates(db, context.session.user.id, drawingId),
+  )
+
 export const startCommentThread = createServerFn({ method: "POST" })
   .middleware([authMiddleware, refusalsMiddleware])
   .validator(z.object({ drawingId: z.string(), anchor, body }))
   .handler(async ({ data, context }) => {
-    const id = await createThread(db, context.session.user.id, data)
+    const { id, notificationIds } = await createThread(
+      db,
+      context.session.user.id,
+      data,
+    )
     listUpdates.notify(COMMENTS_CHANGED)
+    await afterMentions(notificationIds)
     return id
   })
 
@@ -75,8 +99,13 @@ export const replyToCommentThread = createServerFn({ method: "POST" })
   .middleware([authMiddleware, refusalsMiddleware])
   .validator(z.object({ threadId: z.string(), body }))
   .handler(async ({ data, context }) => {
-    await addReply(db, context.session.user.id, data)
+    const { notificationIds } = await addReply(
+      db,
+      context.session.user.id,
+      data,
+    )
     listUpdates.notify(COMMENTS_CHANGED)
+    await afterMentions(notificationIds)
   })
 
 export const resolveCommentThread = createServerFn({ method: "POST" })
@@ -91,8 +120,14 @@ export const editOwnComment = createServerFn({ method: "POST" })
   .middleware([authMiddleware, refusalsMiddleware])
   .validator(z.object({ commentId: z.string(), body }))
   .handler(async ({ data, context }) => {
-    await editComment(db, context.session.user.id, data.commentId, data.body)
+    const { notificationIds } = await editComment(
+      db,
+      context.session.user.id,
+      data.commentId,
+      data.body,
+    )
     listUpdates.notify(COMMENTS_CHANGED)
+    await afterMentions(notificationIds)
   })
 
 export const deleteOwnComment = createServerFn({ method: "POST" })

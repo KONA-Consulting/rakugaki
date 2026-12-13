@@ -106,8 +106,8 @@ const json = (value: unknown) => text(JSON.stringify(value))
 export function createMcpServer(db: Db, member: Member, origin: string) {
   const server = new McpServer(
     {
-      name: "excaliself",
-      title: "Excaliself",
+      name: "rakugaki",
+      title: "KONA Rakugaki",
       version: packageJson.version,
       // Clients show this icon. Without it, they guess from the domain.
       icons: [
@@ -132,9 +132,9 @@ export function createMcpServer(db: Db, member: Member, origin: string) {
     {
       // Bounds the work one create_drawing call can ask for.
       maxToolInputElements: 20_000,
-      instructions: `Excaliself is a self-hosted Excalidraw. You act as ${userDisplayName(member)}. Every drawing and folder lives in a Space: "private" (only this member sees it) or "team" (every member sees it). You can find, read, create, and export drawings (as images or .excalidraw files), import .excalidraw files as new drawings, create folders, move drawings between folders of one Space, move drawings and folders to the trash or back, and read, start, reply to, and resolve comment threads pinned to a drawing. Members can restore trashed items from Trash for ${TRASH_RETENTION_DAYS} days. You can't delete anything for good.
+      instructions: `KONA Rakugaki is KONA Consulting's self-hosted Excalidraw whiteboard. You act as ${userDisplayName(member)}. Every drawing and folder lives in a Space: "private" (only this member sees it) or "team" (every member sees it). You can find, read, create, and export drawings (as images or .excalidraw files), import .excalidraw files as new drawings, create folders, move drawings between folders of one Space, move drawings and folders to the trash or back, and read, start, reply to, and resolve comment threads pinned to a drawing. Members can restore trashed items from Trash for ${TRASH_RETENTION_DAYS} days. You can't delete anything for good.
 
-To change what is in an existing drawing, read it with read_drawing, then propose the change with edit_drawing. Nothing changes until the member clicks Apply on the drawing in Excaliself. Give them the drawing's link, and never say a change is done until a tool reports "applied".
+To change what is in an existing drawing, read it with read_drawing, then propose the change with edit_drawing. Nothing changes until the member clicks Apply on the drawing in Rakugaki. Give them the drawing's link, and never say a change is done until a tool reports "applied".
 
 Comments you write show as written by this member via ${member.client}, and appear at once.`,
     },
@@ -416,7 +416,7 @@ Comments you write show as written by this member via ${member.client}, and appe
             : {
                 type: "resource" as const,
                 resource: {
-                  uri: `excaliself://export/${id}.svg`,
+                  uri: `rakugaki://export/${id}.svg`,
                   mimeType: image.mimeType,
                   blob: data,
                 },
@@ -485,7 +485,7 @@ Images are left out by default: their elements stay, but show as missing images.
           {
             type: "resource" as const,
             resource: {
-              uri: `excaliself://export/${id}.excalidraw`,
+              uri: `rakugaki://export/${id}.excalidraw`,
               mimeType: "application/vnd.excalidraw+json",
               blob: file.toString("base64"),
             },
@@ -654,7 +654,7 @@ Up to ${MAX_ROOM_ELEMENTS.toLocaleString("en")} elements and ${MAX_ROOM_SCENE_BY
   )
 
   const editMessages: Record<DrawingEdit["status"], string> = {
-    pending: `Nothing has changed yet. ${userDisplayName(member)} must click Apply on the drawing in Excaliself. Give them the link, then call get_drawing_edit for the result.`,
+    pending: `Nothing has changed yet. ${userDisplayName(member)} must click Apply on the drawing in Rakugaki. Give them the link, then call get_drawing_edit for the result.`,
     applying:
       "The member clicked Apply and it is being applied. Call get_drawing_edit for the result.",
     applied:
@@ -701,7 +701,7 @@ Up to ${MAX_ROOM_ELEMENTS.toLocaleString("en")} elements and ${MAX_ROOM_SCENE_BY
     "edit_drawing",
     {
       title: "Propose a drawing edit",
-      description: `Proposes a change to an existing drawing. Nothing changes until the member clicks Apply on the drawing in Excaliself, where they see a preview; this tool then reports "applied", "discarded", or "stale". It waits up to ${EDIT_WAIT_MS / 1000} seconds for that, then returns "pending": tell the member to open the link, and call get_drawing_edit later.
+      description: `Proposes a change to an existing drawing. Nothing changes until the member clicks Apply on the drawing in Rakugaki, where they see a preview; this tool then reports "applied", "discarded", or "stale". It waits up to ${EDIT_WAIT_MS / 1000} seconds for that, then returns "pending": tell the member to open the link, and call get_drawing_edit later.
 
 Read the drawing with read_drawing first, and refer to its elements by the [id â€¦] it shows.
 - add: new elements, in create_drawing's format. Arrows may join existing shapes by element id ("from", "to"). Give new shapes x/y next to the shapes they relate to (read_drawing gives positions); without x/y they are laid out beside the drawing.
@@ -733,7 +733,7 @@ Read the drawing with read_drawing first, and refer to its elements by the [id â
       }),
       annotations: {
         readOnlyHint: false,
-        // It writes nothing: only the member's Apply in Excaliself does.
+        // It writes nothing: only the member's Apply in Rakugaki does.
         destructiveHint: false,
         idempotentHint: false,
       },

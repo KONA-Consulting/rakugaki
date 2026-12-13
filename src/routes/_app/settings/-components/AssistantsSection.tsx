@@ -2,7 +2,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { ArrowUpRight, KeyRound, Plug } from "lucide-react"
 import { type ComponentType, useState } from "react"
 import { toast } from "sonner"
-import { ClaudeLogo, OpenAILogo } from "@/components/brand-logos"
+import {
+  ClaudeLogo,
+  GrokLogo,
+  MuseLogo,
+  OpenAILogo,
+} from "@/components/brand-logos"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
@@ -52,6 +57,18 @@ const ASSISTANTS: Record<Assistant, AssistantInfo> = {
     Logo: OpenAILogo,
     cloud: true,
   },
+  grok: {
+    name: m.settings_assistants_cursor_name,
+    tagline: m.settings_assistants_cursor_tagline,
+    Logo: GrokLogo,
+    cloud: false,
+  },
+  muse: {
+    name: m.settings_assistants_muse_name,
+    tagline: m.settings_assistants_muse_tagline,
+    Logo: MuseLogo,
+    cloud: false,
+  },
   "claude-code": {
     name: () => "Claude Code",
     tagline: m.settings_assistants_claude_code_tagline,
@@ -66,7 +83,14 @@ const ASSISTANTS: Record<Assistant, AssistantInfo> = {
   },
 }
 
-const ORDER: Assistant[] = ["claude", "chatgpt", "claude-code", "other"]
+const ORDER: Assistant[] = [
+  "grok",
+  "muse",
+  "claude",
+  "chatgpt",
+  "claude-code",
+  "other",
+]
 
 // One row per AI assistant, with its OAuth connections. Connect opens the
 // steps for that assistant. `origin` is the OAuth issuer's (BASE_URL), not
@@ -344,6 +368,40 @@ function ConnectSteps({
             label={m.settings_assistants_command_label()}
             value={`claude mcp add --transport http excaliself ${mcpUrl}`}
           />
+        </>
+      ) : assistant === "grok" ? (
+        <>
+          <Steps
+            items={[
+              m.settings_assistants_cursor_step_1(),
+              m.settings_assistants_cursor_step_2(),
+              m.settings_assistants_cursor_step_3(),
+            ]}
+          />
+          <CopyBox label={m.settings_assistants_url_label()} value={mcpUrl} />
+          <div>
+            <Button variant="outline" size="sm" onClick={onCreateToken}>
+              <KeyRound className="h-3.5 w-3.5" />
+              {m.settings_tokens_new_title()}
+            </Button>
+          </div>
+        </>
+      ) : assistant === "muse" ? (
+        <>
+          <Steps
+            items={[
+              m.settings_assistants_muse_step_1(),
+              m.settings_assistants_muse_step_2(),
+              m.settings_assistants_muse_step_3(),
+            ]}
+          />
+          <CopyBox label={m.settings_assistants_url_label()} value={mcpUrl} />
+          <div>
+            <Button variant="outline" size="sm" onClick={onCreateToken}>
+              <KeyRound className="h-3.5 w-3.5" />
+              {m.settings_tokens_new_title()}
+            </Button>
+          </div>
         </>
       ) : (
         <>

@@ -14,6 +14,7 @@ import {
   LIBRARY_CHANGED,
   LISTS_CHANGED,
   listUpdatesUrl,
+  NOTIFICATIONS_CHANGED,
   PING,
   PONG,
   SIGNED_OUT_CLOSE_CODE,
@@ -32,6 +33,7 @@ const LIBRARY_KEY = ["library"]
 const EDITS_KEY = ["drawing-edits"]
 // Same: matches commentThreadsQueryOptions().
 const COMMENTS_KEY = ["comments"]
+const NOTIFICATIONS_KEY = ["notifications"]
 
 function invalidateLists(queryClient: QueryClient) {
   for (const queryKey of LIST_KEYS)
@@ -68,6 +70,8 @@ export function useListUpdates() {
       void queryClient.invalidateQueries({ queryKey: EDITS_KEY })
     const refetchComments = () =>
       void queryClient.invalidateQueries({ queryKey: COMMENTS_KEY })
+    const refetchNotifications = () =>
+      void queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY })
 
     const connect = () => {
       const current = new WebSocket(listUpdatesUrl(window.location))
@@ -86,6 +90,7 @@ export function useListUpdates() {
         refetchLibrary()
         refetchEdits()
         refetchComments()
+        refetchNotifications()
       })
 
       current.addEventListener("message", (event) => {
@@ -94,6 +99,7 @@ export function useListUpdates() {
         else if (event.data === LIBRARY_CHANGED) refetchLibrary()
         else if (event.data === EDITS_CHANGED) refetchEdits()
         else if (event.data === COMMENTS_CHANGED) refetchComments()
+        else if (event.data === NOTIFICATIONS_CHANGED) refetchNotifications()
       })
 
       current.addEventListener("close", (event) => {
